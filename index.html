@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function(){ if(!window.__rvReady) document.documentElement.classList.remove('js'); }, 5000);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join Roman Manuel's Team | VTR Financial Group, powered by Eterna</title>
 <meta name="description" content="Take real inbound calls. Train with a team that is on the phones every day. Join Roman Manuel's team at VTR Financial Group, powered by Eterna Insurance Solutions.">
@@ -39,8 +43,8 @@
   .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;margin-bottom:14px}
   .light .eyebrow{color:#b8860b}
 
-  /* scroll reveal */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  /* scroll reveal: hidden state only applies when JS is running (html.js) */
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .rv.in{opacity:1;transform:none}
   .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}.rv-d5{transition-delay:.4s}
 
@@ -319,6 +323,39 @@
 
 <div class="sticky" id="stickyCta"><a href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a></div>
 <script>
+/* Reveal engine: self-contained. Content is visible by default; this script
+   opts into the hidden start state and guarantees nothing stays invisible. */
+(function(){
+  window.__rvReady = true;
+  function sweep(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight * 0.94 && r.bottom > 0) el.classList.add('in');
+    });
+  }
+  function start(){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+      document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    }
+    window.addEventListener('scroll', sweep, {passive:true});
+    window.addEventListener('resize', sweep);
+    window.addEventListener('load', sweep);
+    setTimeout(sweep, 300);
+    setTimeout(sweep, 1200);
+    setTimeout(function(){
+      document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    }, 3500);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<script>
   var bar = document.getElementById('stickyCta'), top = document.getElementById('topbar');
   function onScroll(){
     bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.85);
@@ -326,12 +363,7 @@
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  /* failsafe handled by the reveal engine script below */
 
   var counted = false;
   var cio = new IntersectionObserver(function(entries){
