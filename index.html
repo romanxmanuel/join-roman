@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Roman Manuel's Team | VTR Financial Group, powered by Eterna</title>
+<meta name="description" content="Take real inbound calls. Train with a team that is on the phones every day. Join Roman Manuel's team at VTR Financial Group, powered by Eterna Insurance Solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101012; --card:#131315; --gold:#e3b94e; --gold-light:#f4cd6d; --cream:#ece7dd;
+    --red:#dc2626; --muted:#a49e90; --line:#2a2a2e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  h1,h2,.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  a{color:var(--gold-light)}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  .header-in{display:flex;align-items:center;gap:14px}
+  .header-in img{height:44px;width:auto}
+  .brand{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;line-height:1.05}
+  .brand small{display:block;font-size:13px;color:var(--gold);letter-spacing:.14em;font-weight:600}
+  .header-cta{margin-left:auto}
+  .btn{display:inline-block;background:var(--gold);color:#141310;font-weight:700;padding:12px 26px;border-radius:6px;text-decoration:none;font-size:16px}
+  .btn:hover{background:var(--gold-light)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#b91c1c}
+  .hero{padding:56px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .hero img{width:100%;border-radius:12px;border:1px solid var(--line)}
+  .hero h1{font-size:64px;line-height:.98;color:#fff}
+  .hero h1 span{color:var(--gold)}
+  .tagline{font-size:21px;color:var(--gold-light);margin:14px 0 16px;font-weight:500}
+  .hero p{color:var(--cream);margin-bottom:14px}
+  .quote{font-family:'Libre Baskerville',serif;font-style:italic;color:var(--cream);border-left:3px solid var(--gold);padding-left:16px;margin:20px 0;font-size:17px}
+  .facts{display:flex;gap:26px;flex-wrap:wrap;margin:20px 0 26px}
+  .facts div b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:26px;color:#fff}
+  .facts div span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  section h2{font-size:38px;color:#fff;margin-bottom:18px}
+  section h2 span{color:var(--gold)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .card .num{font-family:'Barlow Condensed',sans-serif;font-size:34px;color:var(--gold)}
+  .card h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;text-transform:uppercase;color:#fff;margin-top:6px}
+  .card p{color:var(--muted);font-size:15px;margin-top:6px}
+  ul.checks{list-style:none}
+  ul.checks li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);font-size:17px}
+  ul.checks li:last-child{border-bottom:none}
+  ul.checks li::before{content:"";position:absolute;left:2px;top:17px;width:11px;height:11px;background:var(--gold);border-radius:2px}
+  .team{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .team figure{text-align:center}
+  .team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .team figcaption{font-size:13px;color:var(--muted);margin-top:7px}
+  .motto{background:linear-gradient(135deg,#1a1408,#131315 60%);border:1px solid var(--gold);border-radius:12px;padding:38px;text-align:center}
+  .motto .big{font-family:'Barlow Condensed',sans-serif;font-size:44px;color:#fff;text-transform:uppercase}
+  .motto .big span{color:var(--gold)}
+  .motto p{color:var(--muted);margin-top:8px}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .dm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px;text-align:center}
+  .dm .big{font-family:'Barlow Condensed',sans-serif;font-size:36px;color:#fff;text-transform:uppercase}
+  .dm .big span{color:var(--gold)}
+  .final{text-align:center;padding:56px 0}
+  .final h2{font-size:48px}
+  .final p{color:var(--muted);margin:10px 0 24px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  footer .cols{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:36px}
+    .hero h1{font-size:48px}
+    .grid4{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .team{grid-template-columns:repeat(3,1fr)}
+    .header-cta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <img src="assets/vtr-logo.svg" alt="VTR Financial Group">
+    <div class="brand">VTR Financial Group<small>Powered by Eterna</small></div>
+    <div class="header-cta"><a class="btn" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join the Team</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Roman <span>Manuel</span></h1>
+      <p class="tagline">Take real calls. Learn on live deals. Keep growing.</p>
+      <p>Roman Manuel is a licensed life insurance agent, trainer, sales manager and recruiter at VTR Financial Group, powered by Eterna Insurance Solutions. He takes inbound live-transfer calls, trains new agents, runs team meetings and recruits.</p>
+      <p class="quote">"I interviewed at least 20 agencies before choosing VTR. I had a baby on the way and a lot of questions. What mattered to me was getting honest answers and understanding how the team actually worked."</p>
+      <div class="facts">
+        <div><b>22</b><span>States licensed</span></div>
+        <div><b>July 2026</b><span>Started in insurance</span></div>
+        <div><b>Winter Park</b><span>Orlando, Florida</span></div>
+      </div>
+      <a class="btn btn-red" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a>
+    </div>
+    <img src="assets/roman.webp" alt="Roman Manuel">
+  </div>
+
+  <section>
+    <h2>The person you would be <span>working with</span></h2>
+    <p>Roman started in phone sales in July 2026 and moved fast: producing agent, then trainer, then sales manager running his own team, the Roman Empire, inside VTR. He is licensed in 22 states and works the dialer with his team every weekday, 11 AM to 7 PM Eastern.</p>
+    <p style="margin-top:12px">Before insurance he sold door to door with Vivint, ran Amazon FBA and built an e-commerce brand. He moved from the Philippines to the US at nine years old, so he knows what it means to start over in a new place and build from zero.</p>
+    <p style="margin-top:12px">On the team he takes inbound calls, trains new agents, runs team meetings and recruits. Outside work he is a husband and a new father. His daughter Layla was born in November 2026.</p>
+    <p class="quote">"My success grows when my people grow. That is the whole model here."</p>
+  </section>
+
+  <section>
+    <h2>What he does <span>on the team</span></h2>
+    <div class="grid4">
+      <div class="card"><div class="num">1</div><h3>Takes inbound calls</h3><p>Live-transfer final expense calls, every weekday, on the same dialer as his agents.</p></div>
+      <div class="card"><div class="num">2</div><h3>Trains new agents</h3><p>Scripts, underwriting, live call reviews and one-on-one coaching from day one.</p></div>
+      <div class="card"><div class="num">3</div><h3>Runs team meetings</h3><p>Daily 9:30 AM meeting. Numbers, wins, and the one fix that matters that day.</p></div>
+      <div class="card"><div class="num">4</div><h3>Recruits</h3><p>Builds the Roman Empire team inside VTR and develops agents into leaders.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who he loves <span>helping</span></h2>
+    <ul class="checks">
+      <li>Seniors who want their final expenses handled so their family is not left with the bill.</li>
+      <li>Families who want coverage explained in plain English, by a licensed agent.</li>
+      <li>Immigrants new to the US, building a life and protecting it. He has been there.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The <span>Roman Empire</span> team</h2>
+    <div class="team">
+      <figure><img src="assets/rachel-armengol.webp" alt="Rachel Armengol"><figcaption>Rachel Armengol</figcaption></figure>
+      <figure><img src="assets/anthony-manuel.webp" alt="Anthony Manuel"><figcaption>Anthony Manuel</figcaption></figure>
+      <figure><img src="assets/frances-manuel.webp" alt="Frances Manuel"><figcaption>Frances Manuel</figcaption></figure>
+      <figure><img src="assets/christopher-jimenez-arango.webp" alt="Christopher Jimenez"><figcaption>Christopher Jimenez</figcaption></figure>
+      <figure><img src="assets/alberto-velasquez-leon.jpg" alt="Alberto Velasquez"><figcaption>Alberto Velasquez</figcaption></figure>
+      <figure><img src="assets/samantha-finkelstein.webp" alt="Samantha Finkelstein"><figcaption>Samantha Finkelstein</figcaption></figure>
+    </div>
+    <div class="motto" style="margin-top:26px">
+      <div class="big">Compete. <span>Win.</span> Repeat.</div>
+      <p>No silver bullets. Just what it took. The goal is not one big day, it is a team where big days become normal.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>You, <span>if…</span></h2>
+    <ul class="checks">
+      <li>You want to get licensed, or you already are.</li>
+      <li>You want inbound calls from people asking for coverage, not cold calls and not door knocking.</li>
+      <li>You want to learn from someone who trains new agents every day and still takes calls himself.</li>
+      <li>You want a team where the growth does not stop.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What happens <span>after you apply</span></h2>
+    <div class="steps">
+      <div class="card"><div class="num">1</div><h3>Apply</h3><p>A short form. Two minutes.</p></div>
+      <div class="card"><div class="num">2</div><h3>A call with Roman</h3><p>Within 1 business day. Bring your questions.</p></div>
+      <div class="card"><div class="num">3</div><h3>Licensing help</h3><p>Not licensed yet? You get the steps for your state.</p></div>
+      <div class="card"><div class="num">4</div><h3>Live training</h3><p>Every weekday, with the team, in the Winter Park office.</p></div>
+      <div class="card"><div class="num">5</div><h3>Inbound calls</h3><p>Real calls, once you are licensed and contracted.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="dm">
+      <div class="big">Want to make $10k-$20k a month? <span>DM me "SALES"</span></div>
+      <p style="color:var(--muted);margin-top:8px">Message Roman on Instagram at <a href="https://www.instagram.com/romansnowman_">@romansnowman_</a>, or follow the team at <a href="https://www.instagram.com/vtrfinancialgroup">@vtrfinancialgroup</a>.</p>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2>Come grow <span style="color:var(--gold)">with Roman</span></h2>
+    <p>A short form. Roman or a member of his team reaches out within 1 business day.</p>
+    <a class="btn btn-red" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap cols">
+    <div>VTR Financial Group, powered by Eterna Insurance Solutions.<br>Winter Park, Orlando, Florida.</div>
+    <div><a href="https://www.instagram.com/vtrfinancialgroup">@vtrfinancialgroup</a> · <a href="https://www.instagram.com/romansnowman_">@romansnowman_</a></div>
+    <div>Final expense, whole life, IUL and term, explained in plain English by a licensed agent.</div>
+  </div>
+</footer>
+
+</body>
+</html>
