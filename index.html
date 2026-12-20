@@ -23,61 +23,86 @@
 <style>
   :root{
     --ink:#0b0b0d; --card:#131315; --gold:#e3b94e; --gold-light:#f4cd6d;
-    --cream:#ece7dd; --paper:#faf7f0; --red:#dc2626; --muted:#a49e90; --line:#2a2a2e;
+    --cream:#ece7dd; --paper:#faf7f0; --red:#dc2626; --red-dark:#b91c1c;
+    --muted:#a49e90; --line:#2a2a2e; --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6;font-size:17px}
+  body{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6;font-size:17px;overflow-x:hidden}
+  ::selection{background:var(--gold);color:#141310}
   .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
-  h1,h2,h3,.cond{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+  h1,h2,h3{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
   a{color:var(--gold-light)}
-  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:15px 32px;border-radius:8px;text-decoration:none;font-size:17px;box-shadow:0 8px 24px rgba(220,38,38,.35)}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:16px 34px;border-radius:9px;text-decoration:none;font-size:17px;box-shadow:0 10px 28px rgba(220,38,38,.35);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+  .btn:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 16px 34px rgba(220,38,38,.42)}
   .btn:active{transform:scale(.98)}
+  .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;margin-bottom:14px}
+  .light .eyebrow{color:#b8860b}
+
+  /* scroll reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}.rv-d5{transition-delay:.4s}
 
   /* top bar */
-  .bar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(11,11,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(236,231,221,.08)}
+  .bar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(11,11,13,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(236,231,221,.08);transition:box-shadow .3s}
+  .bar.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .bar-in{display:flex;align-items:center;gap:12px;padding:10px 22px;max-width:1060px;margin:0 auto}
   .bar-in img{height:36px;width:auto}
   .bar .brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;line-height:1;color:#fff}
   .bar .brand small{display:block;font-size:11px;color:var(--gold);letter-spacing:.16em;margin-top:3px}
-  .bar .btn{margin-left:auto;padding:10px 20px;font-size:15px;box-shadow:none}
+  .bar .btn{margin-left:auto;padding:10px 22px;font-size:15px;box-shadow:none}
 
   /* hero */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:#060607}
-  .hero-photo{position:absolute;inset:0}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#060607 4%,rgba(6,6,7,.55) 38%,rgba(6,6,7,.05) 65%,rgba(6,6,7,.35))}
-  .hero-in{position:relative;z-index:2;padding:120px 22px 44px;max-width:1060px;margin:0 auto;width:100%}
-  .hero .kicker{color:var(--gold);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
-  .hero h1{font-size:clamp(64px,17vw,120px);font-weight:800;line-height:.88;letter-spacing:-.01em;color:#fff}
+  .hero{padding-top:57px;display:grid;grid-template-columns:1.05fr .95fr;min-height:100svh}
+  .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:48px 22px 56px calc(max(22px,(100vw - 1060px)/2 + 22px))}
+  .hero-copy > *{opacity:0;animation:rise .9s var(--ease) forwards}
+  .hero-copy > *:nth-child(2){animation-delay:.1s}
+  .hero-copy > *:nth-child(3){animation-delay:.2s}
+  .hero-copy > *:nth-child(4){animation-delay:.3s}
+  .hero-copy > *:nth-child(5){animation-delay:.42s}
+  .hero-copy > *:nth-child(6){animation-delay:.54s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .hero h1{font-size:clamp(68px,8.5vw,118px);font-weight:800;line-height:.88;color:#fff}
   .hero h1 span{color:var(--gold)}
-  .hero .tagline{font-size:clamp(19px,4.6vw,24px);color:#fff;font-weight:500;margin:16px 0 8px;max-width:560px}
-  .hero .sub{color:var(--cream);opacity:.85;max-width:560px;margin-bottom:26px}
-  .hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
-  .hero .facts b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:27px;color:#fff;line-height:1}
+  .hero .tagline{font-size:clamp(20px,2.4vw,25px);color:#fff;font-weight:500;margin:18px 0 10px}
+  .hero .sub{color:var(--cream);opacity:.82;max-width:480px;margin-bottom:28px}
+  .hero .facts{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px}
+  .hero .facts b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:28px;color:#fff;line-height:1}
   .hero .facts span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.09em}
+  .hero-photo{position:relative;overflow:hidden;min-height:420px}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;animation:heroZoom 2.4s var(--ease) forwards;transform:scale(1.07)}
+  @keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(11,11,13,.28),transparent 34%),linear-gradient(to top,rgba(11,11,13,.35),transparent 30%)}
+
+  /* marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;background:#0e0e10}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite}
+  .marquee span{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding-right:14px;white-space:nowrap}
+  .marquee span i{font-style:normal;color:var(--red);padding-right:14px}
+  @keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* statement */
-  .statement{padding:74px 0}
-  .statement p{font-family:'Libre Baskerville',serif;font-size:clamp(24px,5.4vw,36px);line-height:1.35;color:#fff;max-width:820px}
+  .statement{padding:78px 0}
+  .statement p{font-family:'Libre Baskerville',serif;font-size:clamp(24px,3.4vw,36px);line-height:1.38;color:#fff;max-width:840px}
   .statement p span{color:var(--gold)}
 
-  section.blk{padding:64px 0}
-  .blk h2{font-size:clamp(34px,8vw,46px);font-weight:700;color:#fff;line-height:1;margin-bottom:20px}
+  section.blk{padding:70px 0}
+  .blk h2{font-size:clamp(34px,4.6vw,48px);font-weight:700;color:#fff;line-height:1;margin-bottom:20px}
   .blk h2 span{color:var(--gold)}
   .blk p{max-width:720px}
   .blk p + p{margin-top:14px}
-  .quote{font-family:'Libre Baskerville',serif;font-style:italic;font-size:19px;border-left:3px solid var(--gold);padding-left:18px;margin-top:26px;max-width:680px}
+  .quote{font-family:'Libre Baskerville',serif;font-style:italic;font-size:19px;border-left:3px solid var(--gold);padding-left:18px;margin-top:28px;max-width:680px}
 
   .light{background:var(--paper);color:#191713}
   .light h2{color:#101418}
   .light h2 span{color:#b8860b}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
-  .card{border-radius:12px;padding:24px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+  .card{border-radius:12px;padding:24px;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
   .light .card{background:#fff;border:1px solid #e6dfd2}
-  .card .num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:var(--red);line-height:1}
-  .light .card .num{color:#b8860b}
-  .card h3{font-size:23px;color:#fff;margin:8px 0 6px}
+  .light .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,16,8,.1);border-color:#d8c690}
+  .card .num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:#b8860b;line-height:1}
+  .card h3{font-size:23px;color:#fff;margin:9px 0 6px}
   .light .card h3{color:#101418}
   .card p{font-size:15px;color:var(--muted)}
   .light .card p{color:#5c574c}
@@ -89,58 +114,74 @@
   .light ul.checks li{border-color:#e6dfd2}
   .light ul.checks li::before{background:#b8860b}
 
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .gallery figure{position:relative;border-radius:12px;overflow:hidden}
-  .gallery img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block}
-  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:14px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.75),transparent)}
+  .gallery img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font-size:14px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.78),transparent)}
 
-  .bigquote{padding:80px 0;text-align:left}
-  .bigquote p{font-family:'Libre Baskerville',serif;font-size:clamp(23px,5.6vw,34px);line-height:1.4;color:#fff;max-width:840px}
+  .bigquote{padding:84px 0}
+  .bigquote p{font-family:'Libre Baskerville',serif;font-size:clamp(23px,3.4vw,34px);line-height:1.42;color:#fff;max-width:840px}
   .bigquote p span{color:var(--gold)}
-  .bigquote .who{margin-top:18px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.1em}
+  .bigquote .who{margin-top:20px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.12em}
 
   .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .steps .card{background:var(--card);border:1px solid var(--line)}
+  .steps .card .num{color:var(--gold)}
+  .steps .card:hover{transform:translateY(-4px);border-color:var(--gold)}
 
-  .dm{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:34px 26px;text-align:center}
-  .dm .big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,7.4vw,42px);color:#fff;text-transform:uppercase;line-height:1.05}
+  .dm{background:linear-gradient(135deg,#1a1408,var(--card) 62%);border:1px solid var(--gold);border-radius:14px;padding:38px 26px;text-align:center}
+  .dm .big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,4.6vw,44px);color:#fff;text-transform:uppercase;line-height:1.05}
   .dm .big span{color:var(--gold)}
-  .dm p{color:var(--muted);margin-top:10px}
+  .dm p{color:var(--muted);margin:12px auto 0}
 
   .close{position:relative;overflow:hidden;background:#060607}
   .close-photo{position:absolute;inset:0}
-  .close-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;opacity:.5}
-  .close-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#060607 8%,rgba(6,6,7,.35) 55%,#060607 96%)}
-  .close-in{position:relative;z-index:2;text-align:center;padding:110px 22px}
-  .close h2{font-size:clamp(46px,11vw,76px);font-weight:800;color:#fff;line-height:.95}
+  .close-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:.55}
+  .close-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#060607 10%,rgba(6,6,7,.4) 55%,#060607 98%)}
+  .close-in{position:relative;z-index:2;text-align:center;padding:120px 22px}
+  .close h2{font-size:clamp(48px,7vw,78px);font-weight:800;color:#fff;line-height:.95}
   .close h2 span{color:var(--gold)}
-  .close p{color:var(--cream);opacity:.85;margin:14px auto 28px;max-width:480px}
+  .close p{color:var(--cream);opacity:.88;margin:16px auto 30px;max-width:480px}
 
-  footer{padding:34px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  footer{padding:36px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
   footer .cols{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
 
-  /* sticky bottom CTA, slides in after the hero */
-  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:30px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(6,6,7,.97) 55%,rgba(6,6,7,0));pointer-events:none;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:30px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(6,6,7,.97) 55%,rgba(6,6,7,0));pointer-events:none;transform:translateY(110%);transition:transform .45s var(--ease)}
   .sticky.on{transform:none}
   .sticky a{pointer-events:auto;display:block;text-align:center;background:var(--red);color:#fff;font-weight:700;padding:16px;border-radius:10px;text-decoration:none;font-size:17px;box-shadow:0 10px 28px rgba(220,38,38,.4)}
+  .sticky a:active{transform:scale(.98)}
 
   @media(max-width:860px){
+    .hero{grid-template-columns:1fr;min-height:0}
+    .hero-photo{order:-1;min-height:0;height:52svh}
+    .hero-photo img{object-position:center 20%}
+    .hero-photo::after{background:linear-gradient(to top,var(--ink) 2%,transparent 26%)}
+    .hero-copy{padding:26px 22px 48px}
     .grid4{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr;gap:10px}
     .gallery{grid-template-columns:1fr 1fr}
     .gallery figure:last-child{display:none}
-    section.blk{padding:50px 0}
-    .statement{padding:56px 0}
+    section.blk{padding:54px 0}
+    .statement{padding:58px 0}
+    .bigquote{padding:60px 0}
+    .close-in{padding:90px 22px}
   }
   @media(min-width:861px){
     .sticky{display:none}
-    footer{padding-bottom:40px}
+    footer{padding-bottom:42px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .rv{opacity:1;transform:none}
+    .hero-copy > *{opacity:1}
+    .marquee-track{animation:none}
   }
 </style>
 </head>
 <body>
 
-<div class="bar">
+<div class="bar" id="topbar">
   <div class="bar-in">
     <img src="assets/vtr-logo.svg" alt="VTR Financial Group">
     <div class="brand">VTR Financial Group<small>Powered by Eterna</small></div>
@@ -149,97 +190,110 @@
 </div>
 
 <div class="hero">
-  <div class="hero-photo"><img src="assets/roman.webp" alt="Roman Manuel"></div>
-  <div class="hero-in">
-    <div class="kicker">VTR Financial Group · Powered by Eterna</div>
+  <div class="hero-copy">
+    <div class="eyebrow">VTR Financial Group · Powered by Eterna</div>
     <h1>Roman<br><span>Manuel</span></h1>
     <p class="tagline">Take real calls. Learn on live deals. Keep growing.</p>
     <p class="sub">Licensed life insurance agent, trainer, sales manager and recruiter. He takes inbound live-transfer calls, trains new agents, runs team meetings and recruits.</p>
-    <a class="btn" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a>
+    <div><a class="btn" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a></div>
     <div class="facts">
-      <div><b>22</b><span>States licensed</span></div>
+      <div><b><span class="count" data-to="22">22</span></b><span>States licensed</span></div>
       <div><b>July 2026</b><span>Started in insurance</span></div>
       <div><b>Winter Park</b><span>Orlando, Florida</span></div>
     </div>
   </div>
+  <div class="hero-photo"><img src="assets/roman-hero.webp" alt="Roman Manuel"></div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mq">
+    <span>Compete <i>·</i> Win <i>·</i> Repeat <i>·</i> No silver bullets <i>·</i> Just what it took <i>·</i>&nbsp;</span>
+    <span>Compete <i>·</i> Win <i>·</i> Repeat <i>·</i> No silver bullets <i>·</i> Just what it took <i>·</i>&nbsp;</span>
+  </div>
 </div>
 
 <div class="wrap statement">
-  <p>"I interviewed at least 20 agencies before choosing VTR. I had a baby on the way and a lot of questions. What mattered to me was <span>honest answers</span> and understanding how the team actually worked."</p>
+  <p class="rv">"I interviewed at least 20 agencies before choosing VTR. I had a baby on the way and a lot of questions. What mattered to me was <span>honest answers</span> and understanding how the team actually worked."</p>
 </div>
 
 <section class="blk">
   <div class="wrap">
-    <h2>The person you would be <span>working with</span></h2>
-    <p>Roman started in phone sales in July 2026 and moved fast: producing agent, then trainer, then sales manager running his own team, the Roman Empire, inside VTR. He is licensed in 22 states and works the dialer with his team every weekday, 11 AM to 7 PM Eastern.</p>
-    <p>Before insurance he sold door to door with Vivint, ran Amazon FBA and built an e-commerce brand. He moved from the Philippines to the US at nine years old, so he knows what it means to start over in a new place and build from zero.</p>
-    <p>On the team he takes inbound calls, trains new agents, runs team meetings and recruits. Outside work he is a husband and a new father. His daughter Layla was born in November 2026.</p>
-    <p class="quote">"My success grows when my people grow. That is the whole model here."</p>
+    <div class="eyebrow rv">The person</div>
+    <h2 class="rv">The person you would be <span>working with</span></h2>
+    <p class="rv">Roman started in phone sales in July 2026 and moved fast: producing agent, then trainer, then sales manager running his own team, the Roman Empire, inside VTR. He is licensed in 22 states and works the dialer with his team every weekday, 11 AM to 7 PM Eastern.</p>
+    <p class="rv">Before insurance he sold door to door with Vivint, ran Amazon FBA and built an e-commerce brand. He moved from the Philippines to the US at nine years old, so he knows what it means to start over in a new place and build from zero.</p>
+    <p class="rv">On the team he takes inbound calls, trains new agents, runs team meetings and recruits. Outside work he is a husband and a new father. His daughter Layla was born in November 2026.</p>
+    <p class="quote rv">"My success grows when my people grow. That is the whole model here."</p>
   </div>
 </section>
 
 <section class="blk light">
   <div class="wrap">
-    <h2>What he does <span>on the team</span></h2>
+    <div class="eyebrow rv">The role</div>
+    <h2 class="rv">What he does <span>on the team</span></h2>
     <div class="grid4">
-      <div class="card"><div class="num">1</div><h3>Takes inbound calls</h3><p>Live-transfer final expense calls, every weekday, on the same dialer as his agents.</p></div>
-      <div class="card"><div class="num">2</div><h3>Trains new agents</h3><p>Scripts, underwriting, live call reviews and one-on-one coaching from day one.</p></div>
-      <div class="card"><div class="num">3</div><h3>Runs team meetings</h3><p>Daily 9:30 AM meeting. Numbers, wins, and the one fix that matters that day.</p></div>
-      <div class="card"><div class="num">4</div><h3>Recruits</h3><p>Builds the Roman Empire team inside VTR and develops agents into leaders.</p></div>
+      <div class="card rv"><div class="num">1</div><h3>Takes inbound calls</h3><p>Live-transfer final expense calls, every weekday, on the same dialer as his agents.</p></div>
+      <div class="card rv rv-d1"><div class="num">2</div><h3>Trains new agents</h3><p>Scripts, underwriting, live call reviews and one-on-one coaching from day one.</p></div>
+      <div class="card rv rv-d2"><div class="num">3</div><h3>Runs team meetings</h3><p>Daily 9:30 AM meeting. Numbers, wins, and the one fix that matters that day.</p></div>
+      <div class="card rv rv-d3"><div class="num">4</div><h3>Recruits</h3><p>Builds the Roman Empire team inside VTR and develops agents into leaders.</p></div>
     </div>
   </div>
 </section>
 
 <section class="blk">
   <div class="wrap">
-    <h2>Who he loves <span>helping</span></h2>
+    <div class="eyebrow rv">The clients</div>
+    <h2 class="rv">Who he loves <span>helping</span></h2>
     <ul class="checks">
-      <li>Seniors who want their final expenses handled so their family is not left with the bill.</li>
-      <li>Families who want coverage explained in plain English, by a licensed agent.</li>
-      <li>Immigrants new to the US, building a life and protecting it. He has been there.</li>
+      <li class="rv">Seniors who want their final expenses handled so their family is not left with the bill.</li>
+      <li class="rv rv-d1">Families who want coverage explained in plain English, by a licensed agent.</li>
+      <li class="rv rv-d2">Immigrants new to the US, building a life and protecting it. He has been there.</li>
     </ul>
   </div>
 </section>
 
-<section class="blk" style="padding-top:10px">
+<section class="blk" style="padding-top:6px">
   <div class="wrap">
-    <h2>At the office. <span>Building the team.</span></h2>
+    <div class="eyebrow rv">The team</div>
+    <h2 class="rv">At the office. <span>Building the team.</span></h2>
     <div class="gallery">
-      <figure><img src="assets/rachel-armengol.webp" alt="Rachel Armengol"><figcaption>Rachel Armengol, Roman's first recruit</figcaption></figure>
-      <figure><img src="assets/anthony-manuel.webp" alt="Anthony Manuel"><figcaption>Anthony Manuel, top producer</figcaption></figure>
-      <figure><img src="assets/frances-manuel.webp" alt="Frances Manuel"><figcaption>Frances Manuel, the Roman Empire</figcaption></figure>
+      <figure class="rv"><img src="assets/rachel-armengol.webp" alt="Rachel Armengol"><figcaption>Rachel Armengol, Roman's first recruit</figcaption></figure>
+      <figure class="rv rv-d1"><img src="assets/anthony-manuel.webp" alt="Anthony Manuel"><figcaption>Anthony Manuel, top producer</figcaption></figure>
+      <figure class="rv rv-d2"><img src="assets/frances-manuel.webp" alt="Frances Manuel"><figcaption>Frances Manuel, the Roman Empire</figcaption></figure>
     </div>
   </div>
 </section>
 
 <div class="wrap bigquote">
-  <p>Compete. Win. Repeat. <span>No silver bullets, just what it took.</span> The goal is not one big day. It is a team where big days become normal.</p>
-  <div class="who">The Roman Empire team at VTR</div>
+  <p class="rv">Compete. Win. Repeat. <span>No silver bullets, just what it took.</span> The goal is not one big day. It is a team where big days become normal.</p>
+  <div class="who rv">The Roman Empire team at VTR</div>
 </div>
 
 <section class="blk light">
   <div class="wrap">
-    <h2>You, <span>if…</span></h2>
+    <div class="eyebrow rv">The fit</div>
+    <h2 class="rv">You, <span>if…</span></h2>
     <ul class="checks">
-      <li>You want to get licensed, or you already are.</li>
-      <li>You want inbound calls from people asking for coverage, not cold calls and not door knocking.</li>
-      <li>You want to learn from someone who trains new agents every day and still takes calls himself.</li>
-      <li>You want a team where the growth does not stop.</li>
+      <li class="rv">You want to get licensed, or you already are.</li>
+      <li class="rv rv-d1">You want inbound calls from people asking for coverage, not cold calls and not door knocking.</li>
+      <li class="rv rv-d2">You want to learn from someone who trains new agents every day and still takes calls himself.</li>
+      <li class="rv rv-d3">You want a team where the growth does not stop.</li>
     </ul>
   </div>
 </section>
 
 <section class="blk">
   <div class="wrap">
-    <h2>What happens <span>after you apply</span></h2>
+    <div class="eyebrow rv">The path</div>
+    <h2 class="rv">What happens <span>after you apply</span></h2>
     <div class="steps">
-      <div class="card"><div class="num">1</div><h3>Apply</h3><p>A short form. Two minutes.</p></div>
-      <div class="card"><div class="num">2</div><h3>A call with Roman</h3><p>Within 1 business day. Bring your questions.</p></div>
-      <div class="card"><div class="num">3</div><h3>Licensing help</h3><p>Not licensed yet? You get the steps for your state.</p></div>
-      <div class="card"><div class="num">4</div><h3>Live training</h3><p>Every weekday, with the team, in the Winter Park office.</p></div>
-      <div class="card"><div class="num">5</div><h3>Inbound calls</h3><p>Real calls, once you are licensed and contracted.</p></div>
+      <div class="card rv"><div class="num">1</div><h3>Apply</h3><p>A short form. Two minutes.</p></div>
+      <div class="card rv rv-d1"><div class="num">2</div><h3>A call with Roman</h3><p>Within 1 business day. Bring your questions.</p></div>
+      <div class="card rv rv-d2"><div class="num">3</div><h3>Licensing help</h3><p>Not licensed yet? You get the steps for your state.</p></div>
+      <div class="card rv rv-d3"><div class="num">4</div><h3>Live training</h3><p>Every weekday, with the team, in the Winter Park office.</p></div>
+      <div class="card rv rv-d4"><div class="num">5</div><h3>Inbound calls</h3><p>Real calls, once you are licensed and contracted.</p></div>
     </div>
-    <div class="dm" style="margin-top:34px">
+    <div class="dm rv" style="margin-top:36px">
       <div class="big">Want to make $10k-$20k a month? <span>DM me "SALES"</span></div>
       <p>Message Roman on Instagram at <a href="https://www.instagram.com/romansnowman_">@romansnowman_</a>, or follow the team at <a href="https://www.instagram.com/vtrfinancialgroup">@vtrfinancialgroup</a>.</p>
     </div>
@@ -247,11 +301,11 @@
 </section>
 
 <div class="close">
-  <div class="close-photo"><img src="assets/roman.webp" alt=""></div>
+  <div class="close-photo"><img src="assets/roman-hero.webp" alt=""></div>
   <div class="close-in">
-    <h2>Come grow<br><span>with Roman</span></h2>
-    <p>A short form. Roman or a member of his team reaches out within 1 business day.</p>
-    <a class="btn" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a>
+    <h2 class="rv">Come grow<br><span>with Roman</span></h2>
+    <p class="rv">A short form. Roman or a member of his team reaches out within 1 business day.</p>
+    <div class="rv"><a class="btn" href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a></div>
   </div>
 </div>
 
@@ -265,9 +319,40 @@
 
 <div class="sticky" id="stickyCta"><a href="https://goeterna.com/agents/?ref=cm9tYW4tbWFudWVsLTkwODQ5ODA4">Join Roman's Team</a></div>
 <script>
-  var bar = document.getElementById('stickyCta');
-  function onScroll(){ bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.85); }
+  var bar = document.getElementById('stickyCta'), top = document.getElementById('topbar');
+  function onScroll(){
+    bar.classList.toggle('on', window.scrollY > window.innerHeight * 0.85);
+    top.classList.toggle('scrolled', window.scrollY > 10);
+  }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  var counted = false;
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting || counted) return; counted = true;
+      document.querySelectorAll('.count').forEach(function(el){
+        var to = +el.dataset.to, t0 = null;
+        el.textContent = '0';
+        function step(ts){
+          if(!t0) t0 = ts;
+          var p = Math.min((ts - t0)/1100, 1);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      cio.disconnect();
+    });
+  }, {threshold:.4});
+  var facts = document.querySelector('.hero .facts');
+  if(facts) cio.observe(facts);
 </script>
 
 </body>
