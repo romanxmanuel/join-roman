@@ -44,6 +44,7 @@ setTimeout(function(){ if(!window.__rvReady) document.documentElement.classList.
   .light .eyebrow{color:#b8860b}
 
   /* scroll reveal: hidden state only applies when JS is running (html.js) */
+  section[id]{scroll-margin-top:64px}
   html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   html.js .rv.in{opacity:1;transform:none}
   .rv.in{opacity:1;transform:none}
