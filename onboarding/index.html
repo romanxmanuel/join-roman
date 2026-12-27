@@ -44,11 +44,45 @@ footer{color:#9f988c;font-size:11px;line-height:1.45;padding:17px 2px 0;text-ali
 noscript{display:block;background:var(--soft);padding:18px;border-radius:12px;margin-top:16px}
 @media(min-width:600px){.shell{padding-top:38px}.card{padding:30px 31px}.lead{font-size:16px}.choice,.primary,.secondary{font-size:16px;min-height:54px}}
 @media(max-width:350px){.shell{padding:14px 11px 20px}.card{padding:17px 14px}.brand img{width:30px;height:33px}.brand strong{font-size:11px}.brand span{font-size:9px}.small{font-size:11px}.lead{margin:9px 0 12px}.actions{gap:7px}.choice,.primary,.secondary{min-height:45px;padding:10px 11px;font-size:14px}.progress button{font-size:9px}}
+
+/* Calm, one-task mobile view. Full guidance remains in Other options. */
+.shell{width:min(100%,495px);padding-top:24px}
+header{margin-bottom:20px}.brand span{font-size:9px}.brand img{width:32px;height:35px}
+.top-actions .small{min-height:44px;text-decoration:none;font-size:13px}
+.progress{gap:7px;display:flex;width:86px;margin:0 0 18px;pointer-events:none}
+.progress button{font-size:0;min-height:0;flex:1;padding:0;display:block}.progress i{height:5px;margin:0}.progress [aria-current="step"] i{background:var(--gold)}
+.card{padding:27px 21px 20px;min-height:0;border-radius:22px}
+.kicker{font-size:10px;letter-spacing:.07em;margin-bottom:10px}
+h1{font-size:clamp(30px,8.4vw,43px);line-height:1.05}
+.lead{font-size:15px;line-height:1.4;margin:12px 0 22px;max-width:30ch}
+.actions{gap:9px;margin-top:18px}.primary{min-height:58px;font-size:16px}
+.secondary-step{background:transparent;border:0;color:var(--muted);width:100%;min-height:44px;text-align:center;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:4px;padding:9px}
+.secondary-step:hover{color:var(--cream)}.secondary-step.done{color:var(--green)}
+#moreOptions{border-top:1px solid #373339;margin-top:19px;padding:0;position:relative}
+#moreOptions>summary{color:var(--muted);font-size:13px;font-weight:550;min-height:44px;padding:13px 0}
+#moreOptions .actions{margin:6px 0}.choice,.mini-action{font-size:14px}
+#moreOptions .notice{border:0;padding:4px 0;background:none;color:var(--muted);margin:4px 0}
+#moreOptions details{margin-top:8px}.back{display:none!important}
+#moreOptions .help{margin:4px 0;font-size:13px;text-align:left}
+#moreOptions #jump{margin:8px 0}.switch .choice{font-size:13px}
+#moreOptions footer{padding:6px 0;text-align:left}
+#moreOptions .small{font-size:12px}
+#moreOptions .original-guidance{color:var(--muted);font-size:13px;line-height:1.4;margin-bottom:8px}
+#extra:not([hidden]){margin-top:12px}
+#extra .actions{margin-top:8px}
+#extra .actions:first-child{margin-top:0}
+select{display:block;width:100%;background:var(--soft);color:var(--cream);padding:14px 12px;border:1px solid #514a3d;border-radius:12px;font:inherit;min-height:52px}
+select:focus-visible{outline:3px solid #fff0a5;outline-offset:3px}
+.option-note{color:var(--muted);font-size:12px;line-height:1.4;margin:6px 0}
+.step-tag{color:var(--muted);font-size:12px;text-align:center;margin:12px 0 0}
+#simpleBack{font-size:13px;background:none;border:0;color:var(--muted);min-height:44px;padding:5px;text-decoration:none}
+@media(max-width:350px){.shell{padding:16px 12px}.card{padding:23px 17px 17px}.lead{font-size:14px}.primary{font-size:15px;min-height:54px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><img src="../assets/vtr-shield.svg" alt="VTR"><div><strong>Roman Empire</strong><span>New agent onboarding</span></div></div><div class="top-actions"><button class="small" id="reportBtn" type="button">My update ✓</button><button class="small" id="homeBtn" type="button" hidden>Start</button></div></header>
+<header><div class="brand"><img src="../assets/vtr-shield.svg" alt="VTR"><div><strong>Roman Empire</strong><span>New agent onboarding</span></div></div><div class="top-actions"><button id="simpleBack" type="button" aria-label="Go back" hidden>← Back</button><button class="small" id="homeBtn" type="button" hidden>Start</button></div></header>
 <nav class="progress" id="progress" aria-label="Onboarding stages" hidden>
 <button data-nav="paperwork"><i></i>Contracting</button><button data-nav="academy"><i></i>Academy &amp; licenses</button><button data-nav="orientation"><i></i>Training &amp; sign-off</button><button data-nav="systems"><i></i>Systems &amp; approval</button>
 </nav>
@@ -63,7 +97,7 @@ noscript{display:block;background:var(--soft);padding:18px;border-radius:12px;ma
 <button type="button" class="help" id="helpBtn" hidden>Need help? Copy message to Michelle</button>
 <div class="message" id="messageBox" hidden><label for="message">Copy this into your existing private chat</label><textarea id="message" readonly rows="4"></textarea></div>
 <p class="status" id="status" aria-live="polite"></p>
-<details id="details" hidden><summary>More details</summary><ul id="detailList"></ul></details>
+<details id="moreOptions"><summary>Other options</summary><div class="actions" id="otherActions"></div><p class="original-guidance" id="originalGuidance"></p><details id="details" hidden><summary>More details</summary><ul id="detailList"></ul></details></details>
 <button class="back" id="previous" type="button" hidden>← Back</button>
 </section>
 <details class="switch" id="jump"><summary>Already started? Jump to your step</summary><div class="actions">
@@ -81,13 +115,14 @@ noscript{display:block;background:var(--soft);padding:18px;border-radius:12px;ma
 </div></details>
 <noscript>Message Michelle in your existing WhatsApp chat for your one next step. JavaScript is required for this guide. Only the official Eterna portals and Michelle confirm eligibility or clearance.</noscript>
 </main>
-<footer>VTR Financial Group · Powered by Eterna<br>Checkmarks stay on this device. No documents or personal information are collected here. Only Michelle and the official systems can confirm approval.<br><button type="button" id="resetBtn" class="small">Clear my saved checkmarks &amp; Zoom link</button></footer>
+<footer id="footer">VTR Financial Group · Powered by Eterna<br>Checkmarks stay on this device. No documents or personal information are collected here. Only Michelle and the official systems can confirm approval.<br><button type="button" id="resetBtn" class="small">Clear my saved checkmarks &amp; Zoom link</button></footer>
 </div>
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
 const LINKS={
+ receipt:"https://nipr.com/licensing-center/apply-for-a-license/print-your-application-receipt",
  portal:"https://portal.goeterna.com/",
  register:"https://script.google.com/macros/s/AKfycbzQOFoNP8-PLcLCI7UylMlP51vMdjBFszTcw7mEDV8fmG1Xv6DsrlnyFfOJECITBsTFBA/exec",
  contracting:"https://docs.google.com/document/d/15c2uQBZ1wS-p8tX-yJUvdh-gmppW1ffy8Vcf0p8zUkI/edit",
@@ -227,6 +262,36 @@ for(let i=0;i<MOCKS.length;i++){
 for(let i=0;i<RECORDS.length;i++){
  const n=i+1;STEPS["record"+n]={s:2,k:"Sign-off recording "+n+" of 6",title:RECORDS[i][0],lead:RECORDS[i][1],acts:[L("Open approved script · access required","script",{primary:true}),A("This recording is ready ✓",n===6?"sparksignoff":"record"+(n+1),{record:n})],notice:"Record separately. Use fictional information only. Save the file for the official sign-off portal; nothing is uploaded here.",help:"Hey Michelle! I’m working on sign-off recording "+n+". Can you help me with the approved script or recording instructions?"}
 }
+
+/* v3: preserve exact v2 routes and data, offer a single next decision. */
+const shortLead={
+ welcome:"",license:"Michelle will guide your home-state licensing.",unsure:"",jumpstart:"",paperwork:"Submit once, then check your email.",documents:"Start with the agreements.",docusign:"Sign your emailed DocuSign and NDA.",aml:"Confirm carrier acceptance before starting.",eo:"Confirm coverage before paying.",bankdoc:"Use the secure contracting channel only.",llc:"Only if you use an LLC or Michelle asks.",surelc:"Sign the individual emailed invitations.",waiting:'Check for “Onboarding Complete.”',carriers:"Choose one carrier to check.",carrierfinish:"Send only the statuses you verified.",academy:"Sign in with email or NPN; finish the lessons.",requirements:"We’ll cover only what applies.",termination:"Complete only the required outside appointments.",states:"Michelle confirms your states before you pay.",funding:"15-state financing, subject to approval.",costs:"Optional estimate for a Florida resident.",buystates:"Buy only the states Michelle confirmed.",stateproof:"Upload the actual NIPR receipts.",stateverify:"Receipts alone don’t mean active licenses.",tools:"Make sure the quote tool opens.",dialpadrequest:"Portal → Inbound Stats → Request Dialpad.",carriereligibility:"Michelle verifies registration, group membership and three approved appointments.",program:"",sparkprep:"Finish Inbound Orientation in Academy; upline verifies.",otherprep:"Michelle confirms your assigned requirements.",eternaorientation:"Register only after Michelle clears you.",orientation:"Join your assigned session after Michelle clears you.",postorientation:"",homework:"Upload all four assignments in Academy.",mockcalls:"Pass all eight at 80%+ in Real or Tough mode.",recordings:"Make six separate recordings with fictional details.",sparksignoff:"Upload six files and choose one official Zoom.",vtrsignoff:"Attend Michelle’s assigned sign-off.",systems:"Verify each item actually works.",systemchecks:"Confirm only working access.",final:"Wait for Michelle’s explicit clearance before calls.",report:"Copy and send your actual checked progress."
+};
+const titles={welcome:"Do you have your life insurance license?",documents:"Get your documents ready.",requirements:"A few final requirements.",termination:"Handle outside appointments.",states:"Confirm your state list.",carriereligibility:"Get your three carrier approvals.",program:"Are you in Spark?",postorientation:"Are you in Spark?",report:"Your readiness update.",final:"Get final clearance."};
+const mockShort=["Run the approved script through recap.","Clarify the budget without pressure.","Explain the request; respect consent.","Explain secure payment terms.","Respect the family decision.","Explain the actual graded-benefit terms.","Clarify the customer’s goal.","Offer truthful license verification."];const recordShort=["Use the approved script and recap.","Explain the official SSN process.","Explain secure payment and draft terms.","Listen and respect the choice.","Respect their family discussion.","Explain only actual carrier documents."];const oldActions={};
+for(const [id,d] of Object.entries(STEPS)){oldActions[id]=(d.acts||[]).slice();d.v2Lead=d.lead||"";d.v2Notice=d.notice||"";if(id in shortLead)d.lead=shortLead[id];if(id in titles)d.title=titles[id];if(/^mock\d+$/.test(id)){d.k+=" · Real/Tough ≥80%";d.lead=mockShort[Number(id.slice(4))-1]}if(/^record\d+$/.test(id)){d.k+=" · fictional practice";d.lead=recordShort[Number(id.slice(6))-1]}d.notice=""}
+STEPS.welcome.acts=[A("Yes, I’m licensed","paperwork",{primary:true}),A("Not yet","license")];
+STEPS.documents.acts=[A("Start","docusign",{primary:true}),A("Already submitted everything","surelc")];
+STEPS.docusign.acts=[A("Agreements signed →","aml",{primary:true}),M("Need my agreement resent","Hey Michelle! Could you resend my DocuSign / NDA invitation if it is still outstanding?")];
+STEPS.aml.acts=[...oldActions.aml.slice(0,1),A("Certificate ready","eo")];
+STEPS.eo.acts=[...oldActions.eo.slice(0,1),A("E&O ready","bankdoc")];
+STEPS.bankdoc.acts=[...oldActions.bankdoc.slice(0,1),A("Banking documents ready","llcchoice")];
+STEPS.llcchoice={s:0,k:"1 · Contracting",title:"Using an LLC?",lead:"",acts:[A("No","surelc",{primary:true}),A("Yes","llc")],help:help("LLC documents")};
+STEPS.llc.acts=[...oldActions.llc.slice(0,1),A("LLC documents ready","surelc")];
+STEPS.requirements.acts=[A("Continue","termination",{primary:true})];
+STEPS.termination.acts=[...oldActions.termination.slice(0,2),oldActions.termination[2]];
+STEPS.states.acts=[oldActions.states[0],A("State list confirmed","fundingchoice")];
+STEPS.fundingchoice={s:1,k:"2 · State licenses",title:"Do you need state-license funding?",lead:"Funding is financing, not free money.",acts:[A("Yes","funding",{primary:true}),A("No","buystates")],help:help("state-license funding")};
+STEPS.funding.acts=oldActions.funding.slice(0,2);
+STEPS.stateproof.acts=[...oldActions.stateproof,L("Find a missing NIPR receipt","receipt",{mini:true})];
+STEPS.carriereligibility.acts=oldActions.carriereligibility;
+STEPS.program.acts=[A("Yes","sparkprep",{role:"Spark",primary:true}),A("No","otherprep",{role:"Other"})];
+STEPS.postorientation.acts=[A("Yes","homework",{role:"Spark",primary:true}),A("No","otherprep",{role:"Other"})];
+const questionIds=new Set(["welcome","llcchoice","fundingchoice","program","postorientation"]);
+const essentialDone={
+ paperwork:"I submitted the form",documents:"Already submitted everything",docusign:"Agreements signed",aml:"Certificate ready",eo:"E&O ready",bankdoc:"Banking documents ready",llc:"LLC documents ready",surelc:"I submitted the carrier paperwork",waiting:"My portal says Onboarding Complete",academy:"Academy completed ✓",termination:"Proof submitted ✓",states:"State list confirmed",funding:"Michelle confirmed my funding / other arrangement",buystates:"I have my NIPR purchase receipts",stateproof:"Proof submitted ✓",stateverify:"Michelle verified my required active states ✓",tools:"I have access ✓",dialpadrequest:"Dialpad request submitted ✓",carriereligibility:"Michelle verified all three and cleared me",otherprep:"I’ve been assigned orientation",sparkprep:"Upline verified my prep",eternaorientation:"Registration done",homework:"All four uploaded",sparksignoff:"I registered / attended my assigned sign-off",orientation:"I completed VTR orientation ✓",vtrsignoff:"Michelle confirmed orientation sign-off ✓"
+};
+
 function mark(id,value=true){if(!!saved.checks[id]!==!!value)saved.clearance=false;saved.checks[id]=value;if(id==="termination"&&!value)saved.terminationNA=false;persist()}
 function markCarrier(name,value){if((saved.carriers[name]||"unknown")!==value)saved.clearance=false;saved.carriers[name]=value;persist()}
 function go(id){if(id==="mocknext"){const n=Array.from({length:8},(_,i)=>i+1).find(i=>!saved.mocks[i]);id=n?"mock"+n:"recordings"}
@@ -240,7 +305,7 @@ function action(a){
  if(a.carrierMark){markCarrier(a.carrierMark,a.carrierValue)}
  if(a.mock){saved.mocks[a.mock]=true;persist()}
  if(a.record){saved.recordings[a.record]=true;persist()}
- if(a.section)reportSection=a.section;
+ if(a.section){reportSection=a.section;reportIndex=0}
  if(a.copy){copy(a.copy);return}
  if(a.to){go(a.to);return}
 }
@@ -264,7 +329,7 @@ function show(id,focus){
  $("helpBtn").hidden=!d.help;$("helpBtn").onclick=()=>copy(d.help);
  $("progress").hidden=d.s===undefined;[...$("progress").querySelectorAll("button")].forEach((b,i)=>{if(i===d.s)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
  $("homeBtn").hidden=id==="welcome";$("jump").open=false;$("previous").hidden=id==="welcome"||!previous||previous===id;$("previous").onclick=()=>go(previous||"welcome");
- $("extra").replaceChildren();$("extra").hidden=!d.extra;
+ if($("extra").parentElement!==$("screen"))$("screen").insertBefore($("extra"),$("moreOptions"));$("extra").replaceChildren();$("extra").hidden=!d.extra;
  if(d.extra==="zoom"){renderZoom($("extra"),false)}
  if(d.extra==="vtrsignoff"){renderZoom($("extra"),true)}
  if(d.extra==="carriers"){renderCarriers($("extra"))}
@@ -273,8 +338,52 @@ function show(id,focus){
  if(d.extra==="costs"){renderCosts($("extra"))}
  if(d.extra==="report"){renderReport($("extra"))}
  if(d.extra==="clearance"){renderClearance($("extra"))}
+ simplifyScreen(id,d);
  if(focus)$("title").focus({preventScroll:true});
 }
+
+function simplifyScreen(id,d){
+ const options=$("otherOptions")||$("moreOptions"),other=$("otherActions");other.replaceChildren();options.open=false;
+ // Keep help, details, navigation and reset together in this one disclosure.
+ const guide=$("originalGuidance");guide.textContent=[d.v2Lead,d.v2Notice,d.notice].filter(Boolean).join(" ");guide.hidden=!guide.textContent||guide.textContent===d.lead;
+ options.insertBefore($("notice"),guide.nextSibling);$("notice").hidden=true;
+ options.append($("helpBtn"),$("details"),$("jump"),$("footer"));$("jump").open=false;
+ // All existing stage actions remain reachable, without duplicate actions.
+ const shown=[...$("actions").children];
+ let visible=shown.find(b=>b.classList.contains("primary"))||shown[0];
+ let next=questionIds.has(id)?shown[1]:shown.find(b=>b.textContent===essentialDone[id]||(/^mock\d+$/.test(id)&&b.textContent.startsWith("Official pass"))||(/^record\d+$/.test(id)&&b.textContent.startsWith("This recording")));
+ if(visible){visible.className="primary";if(next&&next!==visible){next.className="secondary-step";if(questionIds.has(id))next.className="choice"}}
+ for(const b of shown){if(b!==visible&&b!==next)other.append(b)}
+ const old=oldActions[id]||[];const labels=new Set([...$("actions").children,...other.children].map(b=>b.textContent));for(const a of old){if(!labels.has(a.label)){other.append(btn(a));labels.add(a.label)}}
+ // Move extra actions below the same disclosure unless they are the single active task.
+ const extra=$("extra");
+ if(d.extra==="zoom"||d.extra==="vtrsignoff"){
+  const buttons=[...extra.querySelectorAll("button,a")];let primary=buttons[0];let done=buttons.find(b=>b.textContent===essentialDone[id]);if(primary){$("actions").append(primary);primary.className="primary";}if(done){$("actions").append(done);done.className="secondary-step"}for(const b of buttons){if(b!==primary&&b!==done)other.append(b)}extra.hidden=true;
+ }else if(d.extra==="carrierstatus"){
+  for(const b of [...extra.querySelectorAll("button,a")])other.append(b);extra.hidden=true;const mark=document.createElement("button");mark.type="button";mark.className="secondary-step";mark.textContent="Record the carrier result →";mark.onclick=()=>{options.open=true;options.scrollIntoView({block:"nearest"})};$("actions").append(mark);
+ }else if(d.extra==="clearance"){
+  for(const b of [...extra.querySelectorAll("button,a")])other.append(b);extra.hidden=true;
+ }else if(d.extra==="costs"){options.insertBefore(extra,guide);extra.hidden=false}
+ else if(extra.parentElement!==$("screen")){$("screen").insertBefore(extra,options);extra.hidden=!d.extra;}
+ // Report and carrier actions have their own compact single task. Other options includes status reset/report.
+ if(id!=="report")other.append(btn(A("My readiness update","report")));
+ if(id==="jumpstart"){for(const b of [...$("actions").children])other.prepend(b);const select=document.createElement("select");select.setAttribute("aria-label","Choose your stage");const empty=document.createElement("option");empty.value="";empty.textContent="Choose your stage";select.append(empty);for(const a of oldActions.jumpstart){const o=document.createElement("option");o.value=a.to;o.textContent=a.label;select.append(o)}select.onchange=()=>{if(select.value)go(select.value)};$("actions").append(select)}
+ if(id==="carriers")other.append(btn(L("Contracting support request","support",{mini:true})));
+ if(id==="report"){
+  const finish=[...extra.querySelectorAll("button")].find(b=>b.textContent==="Done reviewing");if(finish)other.prepend(finish);
+  const select=document.createElement("select");select.setAttribute("aria-label","Jump to checklist section");[["","Copy update"],["onboarding","Onboarding checkmarks"],["systems","Systems checkmarks"],["carriers","Carrier approvals"]].forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)});select.value=reportSection;select.onchange=()=>{reportSection=select.value;reportIndex=0;show("report",false)};other.prepend(select);other.append(btn(A("Back to final readiness","final")));
+ }
+ if(id==="systemchecks"){for(const b of [...$("actions").children])other.prepend(b);const row=extra.querySelector(".checkrow");if(row)row.classList.add("primary");const prev=[...extra.querySelectorAll("button")].find(b=>b.textContent==="Previous access item");if(prev)other.append(prev)}
+ 
+
+ 
+ 
+ $("simpleBack").hidden=id==="welcome";$("simpleBack").onclick=()=>go(previous&&previous!==id?previous:"welcome");
+ $("homeBtn").hidden=id==="welcome";
+ // Compact progress indicator is read-only; navigation remains in Other options.
+ $("progress").querySelectorAll("button").forEach(b=>{b.tabIndex=-1;b.setAttribute("aria-disabled","true")});
+}
+
 function div(cls){let e=document.createElement("div");e.className=cls;return e}
 function renderZoom(out,signoff){
  const acts=div("actions");
@@ -285,12 +394,11 @@ function renderZoom(out,signoff){
  out.append(acts);
 }
 function renderCarriers(out){
- let box=div("actions");
- CARRIERS.slice(0,8).forEach((c,i)=>box.append(btn(A(c[0]+statusLabel(c[0]),"carrier-"+i))));
- out.append(box);
- let details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="Other carrier contacts";details.append(summary);
- let more=div("actions");CARRIERS.slice(8).forEach((c,i)=>more.append(btn(A(c[0],"carrier-"+(i+8)))));details.append(more);out.append(details);
- let end=div("actions");end.append(btn(A("Done with follow-up","carrierfinish")),btn(L("Contracting support request","support",{mini:true})));out.append(end);
+ const pick=document.createElement("select");pick.setAttribute("aria-label","Choose carrier");
+ const blank=document.createElement("option");blank.textContent="Choose a carrier";blank.value="";pick.append(blank);
+ CARRIERS.forEach((c,i)=>{const opt=document.createElement("option");opt.value=String(i);opt.textContent=c[0]+statusLabel(c[0]);pick.append(opt)});
+ pick.onchange=()=>{if(pick.value!=="")go("carrier-"+pick.value)};out.append(pick);
+ const done=btn(A("Done with follow-up","carrierfinish"));done.className="secondary-step";out.append(done);
 }
 function statusLabel(name){let s=saved.carriers[name];return s==="approved"?" · ✅":s==="pending"?" · ⏳":""}
 function carrierStep(row,i){
@@ -305,26 +413,32 @@ function renderCarrierStatus(out,i){const name=CARRIERS[i][0];const acts=div("ac
  acts.append(btn(A("Back to carrier list","carriers")));out.append(acts)
 }
 function renderCosts(out){const b=div("actions");const items=[["10-state launch example · 9 added","OH, MI, VA, SC, NM, TX, TN, MD and CO. Projected $312 state fees + $50.40 NIPR = $362.40."],["Suggested cost + coverage option","Swap CO for NC if Michelle confirms call coverage: projected $388.40 for nine additions (+$26). Team-wide call mix is not verified."],["15-state target · 14 added","Add AL, NC, MS, PA and GA (or if NC already included, add CO instead). GA and AZ are equally priced; Michelle confirms. Projected $817 state fees + $78.40 NIPR = $895.40. Posted financing estimate about $949.33 total before other terms or actual fees."]];items.forEach(([label,copy])=>{const d=document.createElement("details"),sum=document.createElement("summary");sum.textContent=label;const p=document.createElement("p");p.textContent=copy;d.append(sum,p);b.append(d)});out.append(b)}
-function renderSystems(out){SYSTEMS.forEach(x=>out.append(rowButton(x.text,saved.checks[x.id]?"yes":"pending",()=>{mark(x.id,!saved.checks[x.id]);show(current,false)})));const d=div("actions");d.append(btn(A("Send my update / final clearance","final")));out.append(d)}
+let systemIndex=0;
+function renderSystems(out){
+ const x=SYSTEMS[systemIndex];const item=document.createElement("p");item.className="step-tag";item.textContent=(systemIndex+1)+" of "+SYSTEMS.length;out.append(item);
+ const row=rowButton(x.text,saved.checks[x.id]?"yes":"pending",()=>{mark(x.id,!saved.checks[x.id]);show(current,false)});out.append(row);
+ const next=document.createElement("button");next.type="button";next.className="secondary-step";next.textContent=systemIndex===SYSTEMS.length-1?"Continue to final clearance →":"Next access item →";next.onclick=()=>{if(systemIndex===SYSTEMS.length-1)go("final");else{systemIndex++;show(current,false)}};out.append(next);
+ const prev=document.createElement("button");prev.type="button";prev.className="secondary-step";prev.textContent="Previous access item";prev.onclick=()=>{if(systemIndex>0)systemIndex--;show(current,false)};if(systemIndex>0)out.append(prev);
+}
 function renderClearance(out){let b=div("actions"),c=document.createElement("button");c.type="button";c.className="secondary "+(saved.clearance?"done":"");c.textContent=saved.clearance?"Michelle confirmed final clearance ✓":"Michelle has explicitly cleared me";c.onclick=()=>{if(saved.clearance){saved.clearance=false;persist();show(current,false);return}if(confirm("Only mark this if Michelle explicitly confirmed you are approved to take calls. This guide cannot verify or authorize that.")){saved.clearance=true;persist();show(current,false)}};b.append(c);out.append(b)}
 function reportText(){
  function line(x){let checked=saved.checks[x.id];return (checked?"✅":"⏳")+" "+x.text+(x.id==="termination"&&checked&&saved.terminationNA?" (Not applicable — confirmed by Michelle)":"")+(x.link?"\n"+LINKS[x.link]:"")}
  const approved=APPROVALS.filter(c=>c!=="Other"&&saved.carriers[c]==="approved"),pending=APPROVALS.filter(c=>c!=="Other"&&saved.carriers[c]==="pending"),missing=CHECK.concat(SYSTEMS).filter(x=>!saved.checks[x.id]).map(x=>x.text);
  return "VTR × ETERNA | AGENT READINESS CHECKLIST 📋\n\n"+CHECK.map(line).join("\n\n")+"\n\nSYSTEMS & ACCESS\n\n"+SYSTEMS.map(line).join("\n\n")+"\n\nCARRIER APPROVALS\n\nMark all carriers you are currently approved with under Eterna:\n\n"+APPROVALS.map(x=>(saved.carriers[x]==="approved"?"✅":saved.carriers[x]==="pending"?"⏳":"☐")+" "+x+(x==="Other"?": [enter actual carrier name privately]":"")).join("\n")+"\n\n"+(saved.checks.carrierlist?"✅":"⏳")+" Sent Michelle the complete list of approved carriers.\n\nTotal approved carriers: "+approved.length+(saved.carriers.Other==="approved"?" named (add verified Other manually)":"")+"\n\nPending carriers: "+(pending.length?pending.join(", "):"Not marked / confirm status")+(saved.carriers.Other==="pending"?" · Other (add carrier name privately)":"")+"\n\nOutstanding requirements: "+(missing.length?missing.join(" "):"None marked pending — Michelle to verify")+"\n\nReady to start taking calls: "+(saved.clearance?"Yes — Michelle explicitly confirmed (self-reported).":"No — awaiting Michelle’s verified final clearance.")+"\n\n⚠️ All requirements must be verified and final clearance received from Michelle before going live on the phones.";
 }
+let reportIndex=0;
 function renderReport(out){
- const groups=div("report-groups"),sections=[["onboarding","Onboarding",CHECK.filter(x=>saved.checks[x.id]).length+"/7"],["systems","Systems & access",SYSTEMS.filter(x=>saved.checks[x.id]).length+"/6"],["carriers","Carrier approvals",APPROVALS.filter(x=>x!=="Other"&&saved.carriers[x]==="approved").length+" named approved"]];
- sections.forEach(([id,name,count])=>{let b=document.createElement("button");b.type="button";b.className="choice";b.setAttribute("aria-expanded",String(reportSection===id));b.textContent=name+" · "+count;b.addEventListener("click",()=>{reportSection=reportSection===id?"":id;show("report",false)});groups.append(b)});
- out.append(groups);const rows=div("rows");
- if(reportSection==="onboarding"||reportSection==="systems"){let arr=reportSection==="onboarding"?CHECK:SYSTEMS;arr.forEach(x=>rows.append(rowButton(x.text,saved.checks[x.id]?"yes":"pending",()=>{mark(x.id,!saved.checks[x.id]);show("report",false)})))}
- if(reportSection==="carriers"){let hint=document.createElement("p");hint.className="report-copy";hint.textContent="Tap to cycle not marked → approved → pending. Use verified appointment status only.";rows.append(hint);
- APPROVALS.forEach(name=>{let state=saved.carriers[name]||"unknown";let b=rowButton(name==="Other"?"Other · add name privately":name,state==="approved"?"yes":state==="pending"?"pending":"unknown",()=>{markCarrier(name,state==="unknown"?"approved":state==="approved"?"pending":"unknown");show("report",false)});b.querySelector(".flag").textContent=state==="approved"?"✅ Approved":state==="pending"?"⏳ Pending":"☐ Not marked";rows.append(b)});
- rows.append(rowButton("Sent Michelle the approved carrier list.",saved.checks.carrierlist?"yes":"pending",()=>{mark("carrierlist",!saved.checks.carrierlist);show("report",false)}));
- let note=document.createElement("p");note.className="report-copy";note.textContent="For carrier Other or additional pending details, add the name in your private message after copying.";rows.append(note)}
- out.append(rows);
- let end=div("actions");let b=document.createElement("button");b.type="button";b.className="primary";b.textContent="Copy my readiness checklist ✅";b.onclick=()=>copy(reportText());end.append(b);end.append(btn(A("Back to final readiness","final")));out.append(end);
+ const sections=["onboarding","systems","carriers"];
+ if(!reportSection){const any=Object.values(saved.checks).some(Boolean)||Object.values(saved.carriers).some(x=>x==="approved"||x==="pending");const b=document.createElement("button");b.type="button";b.className=any?"primary":"secondary-step";b.textContent="Copy my readiness checklist ✅";b.onclick=()=>copy(reportText());const review=document.createElement("button");review.type="button";review.className=any?"secondary-step":"primary";review.textContent="Update checkmarks →";review.onclick=()=>{reportSection="onboarding";reportIndex=0;show(current,false)};out.append(...(any?[b,review]:[review,b]));return;}
+ const entries=reportSection==="onboarding"?CHECK:reportSection==="systems"?SYSTEMS:APPROVALS.concat(["carrierlist"]);
+ reportIndex=Math.min(reportIndex,entries.length-1);const x=entries[reportIndex];
+ const tag=document.createElement("p");tag.className="step-tag";tag.textContent=({"onboarding":"Onboarding","systems":"Systems","carriers":"Carriers"})[reportSection]+" · "+(reportIndex+1)+" of "+entries.length;out.append(tag);
+ if(reportSection==="carriers"&&x!=="carrierlist"){const name=x;const state=saved.carriers[name]||"unknown";const label=name==="Other"?"Other · name privately":name;const b=rowButton(label,state==="approved"?"yes":state==="pending"?"pending":"unknown",()=>{markCarrier(name,state==="unknown"?"approved":state==="approved"?"pending":"unknown");show("report",false)});b.querySelector(".flag").textContent=state==="approved"?"✅ Approved":state==="pending"?"⏳ Pending":"☐ Not marked";out.append(b);const hint=document.createElement("p");hint.className="option-note";hint.textContent="Tap to cycle verified status.";out.append(hint)}
+ else{const id=x==="carrierlist"?"carrierlist":x.id;const label=x==="carrierlist"?"Sent Michelle the approved carrier list.":x.text;out.append(rowButton(label,saved.checks[id]?"yes":"pending",()=>{mark(id,!saved.checks[id]);show("report",false)}))}
+ const next=document.createElement("button");next.type="button";next.className="primary";next.textContent=reportIndex===entries.length-1&&reportSection==="carriers"?"Finish update →":"Next →";next.onclick=()=>{if(reportIndex<entries.length-1)reportIndex++;else{const i=sections.indexOf(reportSection);reportSection=sections[i+1]||"";reportIndex=0}show("report",false)};out.append(next);
+ const finish=document.createElement("button");finish.type="button";finish.className="secondary-step";finish.textContent="Done reviewing";finish.onclick=()=>{reportSection="";reportIndex=0;show("report",false)};out.append(finish);
 }
-document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));$("reportBtn").onclick=()=>go("report");$("homeBtn").onclick=()=>go("welcome");
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));$("homeBtn").onclick=()=>go("welcome");
 $("resetBtn").onclick=()=>{if(!confirm("Clear the checkmarks and private Zoom invite saved on this device?"))return;saved={checks:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false};persist();zoom="";try{sessionStorage.removeItem("vtr-private-zoom")}catch{}reportSection="";show(current,false);$("status").textContent="Saved checkmarks and private Zoom link cleared."};
 window.addEventListener("hashchange",()=>show(readHash(),true));
 show(readHash(),false);
