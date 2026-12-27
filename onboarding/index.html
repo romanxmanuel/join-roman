@@ -2,193 +2,332 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111113">
 <meta name="robots" content="noindex,nofollow">
 <title>Start here | Roman Empire · VTR</title>
-<meta name="description" content="Your next step toward joining the Roman Empire team.">
+<meta name="description" content="One next step at a time for Roman Empire agent onboarding.">
 <style>
-:root {color-scheme:dark;--bg:#0b0b0d;--panel:#161619;--line:#353238;--gold:#e3b94e;--cream:#f5f0e6;--muted:#b7b1a6;--soft:#202024;--radius:22px}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--bg)}
-body{margin:0;color:var(--cream);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-height:100svh;background:radial-gradient(ellipse at 50% -25%,#382b13 0,transparent 57%),var(--bg)}
-button,a,summary{font:inherit}
-button{cursor:pointer}
-button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #fff0a5;outline-offset:4px}
-[hidden]{display:none!important}
-.shell{width:min(100%,590px);margin:0 auto;padding:24px 20px max(26px,env(safe-area-inset-bottom));}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 22px;padding:0 2px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand img{display:block;width:39px;height:42px;object-fit:contain}
-.brand strong{display:block;font-size:13px;letter-spacing:.065em;text-transform:uppercase;color:var(--cream);line-height:1.25}
-.brand span{display:block;font-size:11px;color:var(--gold);margin-top:4px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
-.start{border:0;background:transparent;color:var(--muted);padding:8px 2px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:44px}
-.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 19px;}
-.progress div{min-width:0;position:relative;padding:0 1px;color:#a39b8c;font-size:11px;text-align:left;line-height:1.25}
-.progress i{display:block;border-radius:9px;height:4px;background:#353238;margin-bottom:8px}
-.progress div.active{color:var(--cream);font-weight:700}
-.progress div.active i{background:var(--gold)}
-.card{background:linear-gradient(145deg,#1d1b19,var(--panel) 43%);border:1px solid #3b3730;border-radius:var(--radius);padding:25px 23px 23px;box-shadow:0 20px 65px #0006}
-.kicker{display:flex;align-items:center;gap:7px;color:var(--gold);font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:0 0 13px}
-.kicker:before{content:"";height:6px;width:6px;background:var(--gold);border-radius:50%}
-h1,h2,p{margin:0}
-h1{font:500 clamp(31px,7.9vw,43px)/1.09 Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:var(--cream);text-wrap:balance}
-.lead{margin:12px 0 18px;color:var(--muted);font-size:15px;line-height:1.45}
-.options{display:grid;gap:10px}
-.choice{width:100%;text-align:left;color:var(--cream);background:var(--soft);border:1px solid #3e3b3b;border-radius:13px;min-height:60px;padding:14px 15px;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;line-height:1.35}
-.choice:after{content:"›";color:var(--gold);font-weight:400;font-size:26px;line-height:1}
-.choice:hover{border-color:var(--gold)}
-.action{margin-top:17px}
-.action label{display:block;font-size:11px;color:var(--gold);font-weight:750;text-transform:uppercase;letter-spacing:.12em;margin:0 0 8px}
-.action p{font-size:17px;line-height:1.45;color:var(--cream);font-weight:580}
-button.primary,button.secondary,a.primary{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:56px;border-radius:13px;padding:13px 15px;font-weight:750;line-height:1.25;text-align:center;text-decoration:none}
-.primary{border:1px solid #e7be66;background:linear-gradient(145deg,#f3d28b,#d8ae46);color:#17120a;box-shadow:0 6px 18px #d8ae4619;}
-.primary:hover{background:#f0cf7e}
-.help-link{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:650;line-height:1.35;padding:6px 10px}
-a:focus-visible{outline:3px solid #fff0a5;outline-offset:4px}
-.secondary{color:var(--cream);border:1px solid #45413b;background:#202024}
-.next{margin-top:17px;display:grid;gap:9px}
-.helper{font-size:13px;color:var(--muted);margin:11px 2px 0;line-height:1.45}
-details{border-top:1px solid #353238;margin-top:20px;padding-top:12px}
-summary{color:var(--cream);font-size:14px;font-weight:650;cursor:pointer;min-height:44px;line-height:1.35;padding:10px 0}
-details p,details ul{font-size:14px;color:var(--muted);line-height:1.55}
-details ul{padding-left:18px;margin:5px 0}
-details li{margin:0 0 9px}
-.prompt{margin-top:13px;border:1px solid #3f3a33;background:#111113;border-radius:12px;padding:13px}
-.prompt label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
-textarea{width:100%;min-height:88px;color:var(--cream);font-family:inherit;font-size:15px;line-height:1.45;border:0;background:transparent;resize:vertical}
-.status{font-size:13px;min-height:0;line-height:1.4;color:#f3ca76;font-weight:650}
-.status:not(:empty){margin-top:10px;}
-.switch{margin:20px 3px 0;padding:0;border:0}
-.switch summary{color:var(--gold)}
-.switch .options{gap:7px;padding-bottom:3px}
-.switch .choice{min-height:48px;font-size:14px}
-footer{color:#9f988c;font-size:11.5px;line-height:1.5;padding:19px 3px 0;text-align:center}
-noscript{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;background:#17171a;color:var(--cream);margin-top:16px}
-.notice{font-size:13px;color:#e3c888;padding:9px 12px;border-left:2px solid #d8ae46;background:#c4932420;margin:15px 0 0;border-radius:0 7px 7px 0;line-height:1.45}
-@media(min-width:600px){.shell{padding-top:46px}.card{padding:35px 36px 30px}header{margin-bottom:34px}}
-@media(max-width:360px){.shell{padding:19px 13px 22px}.card{padding:20px 17px}.brand strong{font-size:12px}.lead{margin:10px 0 14px}.action{margin-top:12px}.next{margin-top:13px}.notice{margin-top:12px}.progress div{font-size:10px}}
-@media(prefers-reduced-motion:no-preference){.card{animation:rise .25s ease-out}@keyframes rise{from{opacity:.85;transform:translateY(5px)}to{opacity:1;transform:none}}}
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#161619;--line:#353238;--gold:#e3b94e;--cream:#f5f0e6;--muted:#b7b1a6;--soft:#202024;--green:#87e5a9}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--cream);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 50% -25%,#382b13,transparent 55%),var(--bg);min-height:100svh}
+button,a,summary{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #fff0a5;outline-offset:3px}[hidden]{display:none!important}h1#title[tabindex="-1"]:focus{outline:none}
+.shell{width:min(100%,590px);margin:0 auto;padding:18px 15px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 18px;padding:0 2px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}.brand img{width:35px;height:38px;object-fit:contain;display:block}.brand strong{display:block;font-size:12px;letter-spacing:.055em;text-transform:uppercase;line-height:1.2}.brand span{display:block;font-size:10px;color:var(--gold);margin-top:3px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.top-actions{display:flex;gap:4px;align-items:center}.small{background:none;border:0;color:var(--gold);font-weight:650;font-size:12px;min-height:44px;padding:4px 5px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 15px}.progress button{background:none;border:0;padding:0 1px;color:var(--muted);text-align:left;font-size:10px;line-height:1.2;min-height:30px}.progress i{display:block;height:4px;border-radius:4px;background:#39363b;margin-bottom:7px}.progress [aria-current="step"]{color:var(--cream);font-weight:700}.progress [aria-current="step"] i{background:var(--gold)}
+.card{background:linear-gradient(145deg,#201d19,var(--panel) 40%);border:1px solid #3b3730;border-radius:19px;padding:20px 17px 18px;box-shadow:0 18px 50px #0005}
+.kicker{display:flex;align-items:center;gap:6px;color:var(--gold);font-weight:750;font-size:10px;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px}.kicker:before{content:"";width:6px;height:6px;background:var(--gold);border-radius:50%}
+h1,h2,p{margin:0}h1{font:500 clamp(27px,7.2vw,40px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-wrap:balance}
+.lead{margin:10px 0 17px;color:var(--muted);font-size:14px;line-height:1.43}
+.actions{display:grid;gap:9px;margin:14px 0 0}.choice,.primary,.secondary,.mini-action{border:1px solid #403c39;background:var(--soft);color:var(--cream);padding:12px 13px;border-radius:11px;width:100%;min-height:49px;text-align:left;font-weight:650;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:9px;line-height:1.3;font-size:15px;overflow-wrap:anywhere}
+.choice::after,.secondary::after{content:"›";color:var(--gold);font-size:25px;line-height:1;font-weight:400}
+.primary{border-color:#e7be66;background:linear-gradient(145deg,#f3d28b,#d8ae46);color:#17120a;box-shadow:0 6px 17px #d8ae461a;justify-content:center;text-align:center;font-weight:800;min-height:54px}
+a.primary::after{content:"↗";font-size:15px}.primary:hover{background:#f0cf7e}
+.secondary.done{border-color:#4d9164;color:var(--green);background:#183323}.secondary.done::after{content:"✓";color:var(--green);font-size:19px}
+.mini-action{padding:8px 10px;font-size:13px;min-height:43px;color:var(--gold);border-color:#514932;background:#1d1a16}
+.mini-action::after{content:"↗";font-weight:500}
+.notice{font-size:12px;color:#e3c888;background:#c4932419;border-left:2px solid #d8ae46;padding:8px 10px;margin-top:12px;border-radius:0 6px 6px 0;line-height:1.4}
+details{border-top:1px solid #353238;margin-top:15px;padding-top:8px}summary{font-weight:650;color:var(--cream);font-size:13px;min-height:39px;padding:10px 0;cursor:pointer}
+details p,details li{color:var(--muted);font-size:13px;line-height:1.45}details ul{padding-left:17px;margin:4px 0}details li{margin:0 0 7px}
+.switch{margin:15px 3px 0;border:0;padding:0}.switch summary{color:var(--gold)}.switch .actions{margin:3px 0}.switch .choice{min-height:42px;font-size:13px}
+.help{width:100%;color:var(--gold);font-weight:650;font-size:13px;border:0;background:none;min-height:44px;text-decoration:underline;text-underline-offset:3px;margin:10px 0 0;padding:8px 1px}
+.message{border:1px solid #3f3a33;background:#111113;border-radius:10px;padding:10px;margin-top:9px}.message label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+textarea{width:100%;min-height:75px;resize:vertical;background:transparent;border:0;color:var(--cream);font-family:inherit;font-size:13px;line-height:1.45}
+.status{color:#f3ca76;font-weight:650;font-size:13px;margin:8px 0 0;line-height:1.4}.status:empty{display:none}
+.report-groups{display:grid;gap:7px;margin:12px 0}.report-groups button[aria-expanded=true]{border-color:var(--gold)}
+.checkrow{border:1px solid #403c39;background:var(--soft);color:var(--cream);width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-radius:10px;min-height:46px;text-align:left;font-weight:600;font-size:13px;margin:6px 0}
+.checkrow .flag{flex:0 0 auto;color:var(--muted);font-size:12px;font-weight:750}.checkrow.yes{border-color:#4d9164;background:#173021}.checkrow.yes .flag{color:var(--green)}.checkrow.pending .flag{color:#ffd276}
+.subhead{display:block;color:var(--gold);font-size:11px;font-weight:700;margin:14px 0 6px;letter-spacing:.06em;text-transform:uppercase}
+.report-copy{font-size:13px;color:var(--muted);margin:8px 0}.progress-n{color:var(--gold);font-size:12px;white-space:nowrap}
+footer{color:#9f988c;font-size:11px;line-height:1.45;padding:17px 2px 0;text-align:center}.back{width:100%;margin-top:10px;min-height:40px;background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-size:13px}
+noscript{display:block;background:var(--soft);padding:18px;border-radius:12px;margin-top:16px}
+@media(min-width:600px){.shell{padding-top:38px}.card{padding:30px 31px}.lead{font-size:16px}.choice,.primary,.secondary{font-size:16px;min-height:54px}}
+@media(max-width:350px){.shell{padding:14px 11px 20px}.card{padding:17px 14px}.brand img{width:30px;height:33px}.brand strong{font-size:11px}.brand span{font-size:9px}.small{font-size:11px}.lead{margin:9px 0 12px}.actions{gap:7px}.choice,.primary,.secondary{min-height:45px;padding:10px 11px;font-size:14px}.progress button{font-size:9px}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header>
-  <div class="brand"><img src="../assets/vtr-shield.svg" alt="VTR"><div><strong>Roman Empire</strong><span>New agent onboarding</span></div></div>
-  <button id="reset" class="start" type="button" hidden>Start over</button>
-</header>
+<header><div class="brand"><img src="../assets/vtr-shield.svg" alt="VTR"><div><strong>Roman Empire</strong><span>New agent onboarding</span></div></div><div class="top-actions"><button class="small" id="reportBtn" type="button">My update ✓</button><button class="small" id="homeBtn" type="button" hidden>Start</button></div></header>
 <nav class="progress" id="progress" aria-label="Onboarding stages" hidden>
-  <div><i></i>Contracting</div><div><i></i>Academy &amp; licenses</div><div><i></i>Orientation</div><div><i></i>Systems &amp; approval</div>
+<button data-nav="paperwork"><i></i>Contracting</button><button data-nav="academy"><i></i>Academy &amp; licenses</button><button data-nav="orientation"><i></i>Training &amp; sign-off</button><button data-nav="systems"><i></i>Systems &amp; approval</button>
 </nav>
 <main>
-  <section class="card" id="welcome">
-    <p class="kicker">Welcome to the team</p>
-    <h1 id="welcome-title" tabindex="-1">Let’s get you started.</h1>
-    <p class="lead">One step at a time. No need to scroll through the group chat. Where are you right now?</p>
-    <div class="options">
-      <button class="choice" data-go="license">I don’t have my life insurance license yet</button>
-      <button class="choice" data-go="paperwork">I already have my license</button>
-      <button class="choice" data-go="unsure">I’m not sure what I need to do</button>
-    </div>
-  </section>
-  <section class="card" id="step" hidden aria-labelledby="step-title">
-    <p class="kicker" id="step-kicker"></p>
-    <h1 id="step-title" tabindex="-1"></h1>
-    <p class="lead" id="step-lead"></p>
-    <div class="action"><label>Do this next</label><p id="step-action"></p></div>
-    <div class="notice" id="step-notice" hidden></div>
-    <div class="next">
-      <a class="primary" id="portal" href="https://portal.goeterna.com/home" target="_blank" rel="noopener noreferrer" hidden>Open Eterna Portal ↗</a>
-      <button class="primary" id="primary" type="button"></button>
-      <button class="secondary" id="next" type="button" hidden></button>
-    </div>
-    <p class="helper" id="helper">Copy the message, then paste it in your existing WhatsApp chat with Michelle. Nothing is sent automatically.</p>
-    <div class="prompt" id="prompt" hidden>
-      <label for="message">Your message to Michelle</label>
-      <textarea id="message" readonly rows="3"></textarea>
-    </div>
-    <p class="status" aria-live="polite" id="status"></p>
-    <details id="details"><summary>What does this mean?</summary><ul id="detail-list"></ul></details>
-  </section>
-  <details class="switch" id="switcher">
-    <summary>Already further along? Jump to your current step</summary>
-    <div class="options">
-      <button class="choice" data-go="paperwork">Request or finish contracting paperwork</button>
-      <button class="choice" data-go="waiting">Waiting for portal to say onboarding complete</button>
-      <button class="choice" data-go="academy">Portal complete; start Eterna Academy</button>
-      <button class="choice" data-go="requirements">Academy done; confirm licenses &amp; appointments</button>
-      <button class="choice" data-go="orientation">Ready to arrange orientation</button>
-      <button class="choice" data-go="systems">Orientation done; systems &amp; clearance</button>
-    </div>
-    <p class="helper">This switch only shows instructions. Michelle confirms when you can advance.</p>
-  </details>
-  <noscript>Not sure what comes next? Message Michelle in your existing onboarding chat, tell her where you are, and ask for your one next action. This guide requires JavaScript to show the individual steps. Do not begin taking calls until Michelle confirms you’re cleared.</noscript>
+<section class="card" id="screen" aria-labelledby="title">
+<p class="kicker" id="kicker"></p>
+<h1 id="title" tabindex="-1"></h1>
+<p class="lead" id="lead"></p>
+<div class="actions" id="actions"></div>
+<div class="notice" id="notice" hidden></div>
+<div id="extra" hidden></div>
+<button type="button" class="help" id="helpBtn" hidden>Need help? Copy message to Michelle</button>
+<div class="message" id="messageBox" hidden><label for="message">Copy this into your existing private chat</label><textarea id="message" readonly rows="4"></textarea></div>
+<p class="status" id="status" aria-live="polite"></p>
+<details id="details" hidden><summary>More details</summary><ul id="detailList"></ul></details>
+<button class="back" id="previous" type="button" hidden>← Back</button>
+</section>
+<details class="switch" id="jump"><summary>Already started? Jump to your step</summary><div class="actions">
+<button class="choice" data-nav="paperwork">Contracting paperwork</button>
+<button class="choice" data-nav="waiting">Waiting for portal approval</button>
+<button class="choice" data-nav="carriers">Follow up with carriers</button>
+<button class="choice" data-nav="academy">Academy / licensing</button>
+<button class="choice" data-nav="requirements">Academy done; next requirements</button>
+<button class="choice" data-nav="orientation">Orientation &amp; Michelle’s Zoom</button>
+<button class="choice" data-nav="homework">Orientation homework &amp; mock calls</button>
+<button class="choice" data-nav="recordings">Sign-off recordings</button>
+<button class="choice" data-nav="vtrsignoff">Final VTR sign-off</button>
+<button class="choice" data-nav="systems">Systems &amp; inbound clearance</button>
+<button class="choice" data-nav="report">My green-checkmark update</button>
+</div></details>
+<noscript>Message Michelle in your existing WhatsApp chat for your one next step. JavaScript is required for this guide. Only the official Eterna portals and Michelle confirm eligibility or clearance.</noscript>
 </main>
-<footer>VTR Financial Group · Powered by Eterna<br>Use official forms for documents and personal information. This page does not verify licensing, appointments, or clearance to sell.</footer>
+<footer>VTR Financial Group · Powered by Eterna<br>Checkmarks stay on this device. No documents or personal information are collected here. Only Michelle and the official systems can confirm approval.<br><button type="button" id="resetBtn" class="small">Clear my saved checkmarks &amp; Zoom link</button></footer>
 </div>
 <script>
 (function(){
 "use strict";
-const steps={
- license:{k:"Before contracting",title:"Get your license first.",lead:"Your home state determines what you need. You shouldn’t have to guess which course or application to use.",action:"Ask Michelle for the correct licensing steps for your state.",message:"Hey Michelle! I’m not licensed yet. What’s the first licensing step for my home state?",next:"paperwork",nextLabel:"I already have my license",details:["Tell Michelle which state you live in and whether you’ve started a course.","Confirm the course, exam, and any state-specific requirements with her before paying or submitting anything.","Use the official licensing process Michelle directs you to."]},
- unsure:{k:"Start with Michelle",title:"Let’s figure it out together.",lead:"There’s no wrong answer. You don’t have to know how licensing or contracting works yet.",action:"Ask Michelle to check your current status and tell you the next step.",message:"Hey Michelle! I’m not sure where I’m at in onboarding. Can you tell me the one thing I need to do next?",details:["It is okay to tell her that you haven’t started or can’t access something.","Mention the step you last completed and any error you see. Never share passwords or sensitive documents in a group chat."]},
- paperwork:{stage:0,k:"Step 1 of 4 · Contracting",title:"Get your contracting paperwork.",lead:"This is the paperwork that gets you set up to work with carriers. Start here if you’re licensed.",action:"Request the current contracting form from Michelle. Complete it and the official paperwork emailed to you.",message:"Hey Michelle! I have my life insurance license. Can you send me the current contracting request form or confirm what paperwork I’m missing?",next:"waiting",nextLabel:"I submitted my paperwork",details:["Check your own email, including spam, for the official paperwork.","If you already submitted the form, do not submit it a second time unless Michelle tells you to.","If you have prior carrier appointments, tell Michelle so she can confirm whether release or termination is needed."]},
- waiting:{portal:true,stage:0,k:"Step 1 of 4 · Contracting",title:"Check your Eterna portal.",lead:"Paperwork can take time to process. Submitting it is not the same as being approved.",action:"Open your official Eterna portal and check whether your contracting status says “Onboarding Complete.”",notice:"If it does not say “Onboarding Complete,” wait for Michelle’s guidance before trying to finish Academy.",message:"Hey Michelle! I submitted my contracting paperwork, but I’m waiting for my Eterna portal to show Onboarding Complete. Can you check what’s still missing?",next:"academy",nextLabel:"My portal says “Onboarding Complete”",details:["Check email for corrections, signatures or additional requests.","Use the portal link Michelle gave you. Never send login credentials or sensitive IDs in WhatsApp.","A pending status doesn’t mean you need to restart your paperwork. Ask Michelle before resubmitting."]},
- academy:{portal:true,stage:1,k:"Step 2 of 4 · Academy & licenses",title:"Complete Eterna Academy.",lead:"Now that the portal shows Onboarding Complete, finish the assigned Academy training.",action:"Open Eterna Academy from your official portal and finish the assigned modules. Save your completion certificate.",message:"Hey Michelle! My portal says Onboarding Complete. Can you confirm the assigned Eterna Academy modules or help me if Academy won’t open?",next:"requirements",nextLabel:"I completed Academy",details:["Complete only the modules assigned for your role.","Keep the completion certificate; send it only through the channel Michelle confirms.","If Academy will not open, stop and ask Michelle to confirm portal access."]},
- requirements:{stage:1,k:"Step 2 of 4 · Academy & licenses",title:"Confirm your remaining requirements.",lead:"Michelle will check what applies to you. Don’t pay for duplicate licenses or guess which carrier requirements are still missing.",action:"Ask Michelle to review your Academy certificate, state license requirements and any prior carrier appointments.",message:"Hey Michelle! I completed Academy. Can you confirm which state licenses, receipts, carrier releases or other requirements I still need before orientation?",next:"orientation",nextLabel:"Michelle confirmed I’m ready for orientation",details:["Keep your Academy completion certificate.","Michelle confirms required state licenses and any applicable proof of purchase. An application for financing is not a license purchase receipt.","If a prior carrier appointment must be released or terminated, follow the official carrier/contracting instructions and supply the requested proof.","Set up any Eterna quoting and underwriting tools Michelle assigns."]},
- orientation:{stage:2,k:"Step 3 of 4 · Orientation",title:"Book your orientation.",lead:"Schedules can change. Use the current invite, not an old message buried in the group chat.",action:"Ask Michelle for your current orientation and required training invite. Attend the sessions she assigns.",message:"Hey Michelle! My previous requirements have been confirmed. Can you send me the current orientation and required training invite?",next:"systems",nextLabel:"I attended my assigned orientation",details:["Attend the sessions Michelle confirms for your cohort.","If you miss a session, ask for the next available one rather than guessing what counts.","Orientation alone does not mean you’re approved to take calls."]},
- systems:{stage:3,k:"Step 4 of 4 · Systems & approval",title:"Get cleared for your first call.",lead:"You’re close. Michelle will verify your access and final approval.",action:"Ask Michelle to confirm the last systems and carrier approvals you need.",notice:"Do not take calls until Michelle confirms your license, carrier appointments, systems and permission to start.",message:"Hey Michelle! I finished my assigned orientation. Can you check what I have left for Dialpad, dashboard access, inbound request and carrier approvals, and confirm when I’m cleared to start?",details:["Confirm your Dialpad request and active account.","Confirm access to the assigned sales, hours and inbound dashboards.","Complete the official inbound request if directed.","Michelle must verify approved and pending carriers, the required training/sign-off, and permission to begin. This page is not proof of clearance."]}
-};
 const $=id=>document.getElementById(id);
-let current="welcome";
-function safeId(id){return Object.prototype.hasOwnProperty.call(steps,id)?id:"welcome"}
-function show(id,focus){
- current=safeId(id);
- const isWelcome=current==="welcome";
- $("welcome").hidden=!isWelcome;
- $("step").hidden=isWelcome;
- $("reset").hidden=isWelcome;
- $("switcher").open=false;
- if(isWelcome){$("progress").hidden=true;if(focus)$("welcome-title").focus({preventScroll:true});return}
- const d=steps[current];
- $("step-kicker").textContent=d.k;
- $("step-title").textContent=d.title;
- $("step-lead").textContent=d.lead;
- $("step-action").textContent=d.action;
- $("step-notice").hidden=!d.notice;
- $("step-notice").textContent=d.notice||"";
- $("portal").hidden=!d.portal;
- $("primary").textContent=d.portal?"Need help? Copy message to Michelle":"Copy message to Michelle";
- $("primary").className=d.portal?"help-link":"primary";
- $("helper").textContent=d.portal?"If you get stuck, copy the help message and paste it in your existing WhatsApp chat with Michelle.":"Copy the message, then paste it in your existing WhatsApp chat with Michelle. Nothing is sent automatically.";
- const actions=$("primary").parentElement;
- if(d.portal)actions.append($("primary"));else actions.insertBefore($("primary"),$("next"));
- $("next").hidden=!d.next;
- $("next").textContent=d.nextLabel||"";
- $("prompt").hidden=true;
- $("message").value=d.message;
- $("status").textContent="";
- $("details").open=false;
- $("detail-list").replaceChildren();
- d.details.forEach(t=>{const li=document.createElement("li");li.textContent=t;$("detail-list").append(li)});
- $("progress").hidden=d.stage===undefined;
- [...$("progress").children].forEach((x,i)=>{x.classList.toggle("active",i===d.stage);if(i===d.stage)x.setAttribute("aria-current","step");else x.removeAttribute("aria-current")});
- if(focus)$("step-title").focus({preventScroll:true});
+const LINKS={
+ portal:"https://portal.goeterna.com/",
+ register:"https://script.google.com/macros/s/AKfycbzQOFoNP8-PLcLCI7UylMlP51vMdjBFszTcw7mEDV8fmG1Xv6DsrlnyFfOJECITBsTFBA/exec",
+ contracting:"https://docs.google.com/document/d/15c2uQBZ1wS-p8tX-yJUvdh-gmppW1ffy8Vcf0p8zUkI/edit",
+ support:"https://vtrcontracting.netlify.app/",
+ academy:"https://academy.eternaops.com/",
+ termination:"https://signoff.eternaops.com/termination",
+ states:"https://licensing.eternaops.com/",
+ nipr:"https://nipr.com/",
+ niprFee:"https://nipr.com/help/help-articles/apply-for-an-initial-license",
+ npn:"https://nipr.com/licensing-center/look-up-a-national-producer-number",
+ stateproof:"https://signoff.eternaops.com/stateproof",
+ underwriting:"https://underwriting.eternaops.com/#fex",
+ signoff:"https://signoff.eternaops.com/",
+ script:"https://docs.google.com/document/d/1-2Jyg9rC3J8mxU9t66TYsJUQhuItXPvW/edit",
+ crm:"https://youtu.be/Xj1EH99hrZg",
+ express:"https://www.expresstoolkit.app",
+ aml:"https://aml.surancebay.com/",
+ eo:"https://www.napa-benefits.org/errors-and-omissions-insurance",
+ owncall:"https://misheshelle21.github.io/vtr-own-your-call/"
+};
+const CHECK=[
+ {id:"academy",text:"Complete Eterna Academy.",link:"academy"},
+ {id:"termination",text:"Submit proof of required carrier terminations.",link:"termination"},
+ {id:"states",text:"Obtain all 10 required states.",link:"states"},
+ {id:"stateproof",text:"Submit proof of state purchases.",link:"stateproof"},
+ {id:"underwriting",text:"Have the Eterna Underwriting & Quoting Tool accessible.",link:"underwriting"},
+ {id:"orientation",text:"Complete VTR orientation with Michelle."},
+ {id:"signoff",text:"Complete mandatory orientation sign-off."}
+];
+const SYSTEMS=[
+ {id:"dialpadrequest",text:"Submitted Dialpad request."},
+ {id:"dialpadactive",text:"Dialpad activated and fully set up."},
+ {id:"sales",text:"Have access to live Sales Dashboard."},
+ {id:"hours",text:"Have access to Hours Dashboard."},
+ {id:"inbound",text:"Have access to Inbound Stats."},
+ {id:"inboundrequest",text:"Submitted inbound request form."}
+];
+const CARRIER_PORTALS={"Mutual of Omaha":"https://producer.mutualofomaha.com/enterprise/myportal","Transamerica":"https://secure.transamerica.com/","Ethos":"https://agents.ethoslife.com/","Foresters":"https://myezbiz.foresters.com/","InstaBrain":"https://portal.instabrain.io/"};
+const APPROVALS=["Mutual of Omaha","Transamerica","Americo","Corebridge","InstaBrain","Ethos","American Amicable","Foresters","Other"];
+// Published telephone numbers and source links transcribed from Michelle's Oct 2026 PDF.
+const CARRIERS=[
+ ["Mutual of Omaha","800-867-6873","Direct contracting department","https://edge.www-moo-prod.cld.mutualofomaha.com/careers/our-hiring-process/frequently-asked-questions"],
+ ["Transamerica","800-256-7971","Press 1 · Standard life (TLIC)","https://www.eagentapp.com/ContactUs/ContactUs.aspx","For TFLIC/New York: 800-443-9975 ext. 1236564."],
+ ["Americo","800-231-0801","Ask Agent Services for contracting","https://www.americo.com/AmericoUltraProtector/AdditionalResources.html"],
+ ["Corebridge","877-399-7747","Press 2 · TMG life/final expense","https://view.ceros.com/corebridgefinancial/aglc201173-tmg"],
+ ["InstaBrain","866-297-5699","Direct Fidelity Life InstaBrain desk","https://fidelitylife.com/login/"],
+ ["Ethos","agents@getethos.com","Email agent/IMO contracting","https://www.ethos.com/agents/faq/does-ethos-offer-agent-support/"],
+ ["American Amicable","800-736-7311","Press 1 → 1 → 3","https://www.americanamicable.com/v4/AgentLogin.php?Msg=2"],
+ ["Foresters","866-466-7166","Press 4 · Agent contracting","https://ezbiz.foresters.com/en/contact-us"],
+ ["InstaBrain platform","480-613-5818","Agent help desk · platform/login","https://instabrain.io/support"],
+ ["National Life Group","800-732-8939","Direct licensing & contracting","https://www.nationallife.com/Contact-For-Agents","contracting@nationallife.com"],
+ ["F&G","800-445-6758","Press 4 · Contracting and commissions","https://synergy.fglife.com/","Contracting.Support@fglife.com"],
+ ["SBLI","888-224-7254","Brokerage partnership support; ask for appointments","https://www.sbli.com/about-us/partnering-with-sbli"],
+ ["AuguStar Life","855-473-8661","Ask for contracting and appointment status","https://www.winflexweb.com/ifx/Help/whatsnew/OHIOnew.htm"],
+ ["North American","866-322-7068","Direct licensing and contracting","https://www.northamericancompany.com/agent-contact-us"]
+];
+const MOCKS=[
+ ["Full script through recap","Use your official script from introduction through confirmation and recap. Keep carrier, premium, coverage and terms accurate."],
+ ["Price shopper","Clarify coverage needs and budget. Compare only accurate options without pressure."],
+ ["SSN objection","Explain why the carrier requests information, obtain consent, and never use a real SSN in practice."],
+ ["Bank / Direct Express","Explain secure payment requirements and actual draft terms. Practice only with fictional information."],
+ ["Talk to my son","Respect the applicant’s decision and ask whether they want a follow-up involving their family."],
+ ["Serious health / graded waiting period","Use actual carrier underwriting and graded-benefit terms; never promise approval."],
+ ["Protect equity","Clarify the customer's actual goal and explain the relevant product accurately."],
+ ["Scam / license verification","Offer truthful license and carrier verification; respect the caller’s concern."]
+];
+const RECORDS=[
+ ["Full script run-through","Use the approved inbound script, including accurate recap and consent."],
+ ["SSN objection","Explain the official process without collecting or speaking a real SSN."],
+ ["Banking objection","Explain secure payment and first-draft terms; use fictional data only."],
+ ["I need to think about it","Practice listening, clarifying questions and respecting the choice."],
+ ["I need to discuss with my spouse / children","Respect the family discussion and agree on a follow-up if requested."],
+ ["Paperwork-first request","Explain only the documents the carrier actually provides and when; no pressure or guarantees."]
+];
+const KEY="vtr-onboarding-progress-v2";let saved={checks:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false,otherOpen:false};
+try{const p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&typeof p==="object")saved={...saved,...p,checks:{...p.checks},carriers:{...p.carriers},mocks:{...p.mocks},recordings:{...p.recordings}}}catch{}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
+let zoom="";let current="welcome", previous="", reportSection="", copyText="";
+function safeZoom(x){try{const u=new URL(x);return u.protocol==="https:"&&(u.hostname==="zoom.us"||u.hostname.endsWith(".zoom.us"))&&/^\/(j|my)\/[a-zA-Z0-9._-]+\/?$/.test(u.pathname)&&!u.username&&!u.password?u.href:""}catch{return ""}}
+try{zoom=safeZoom(sessionStorage.getItem("vtr-private-zoom")||"")}catch{}
+function readHash(){const raw=location.hash.slice(1);const [id,...rest]=raw.split("&");const p=new URLSearchParams(rest.join("&"));const privateZoom=safeZoom(p.get("zoom")||"");if(privateZoom){zoom=privateZoom;try{sessionStorage.setItem("vtr-private-zoom",zoom)}catch{}}
+ if(rest.length)history.replaceState(null,"",location.pathname+location.search+"#"+(id||"welcome"));
+ return id||"welcome";
 }
-function go(id){const target=safeId(id);if(location.hash.slice(1)!==target){location.hash=target==="welcome"?"welcome":target;}else{show(target,true)}window.scrollTo({top:0,behavior:"instant"})}
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-$("next").addEventListener("click",()=>{const d=steps[current];if(d&&d.next)go(d.next)});
-$("reset").addEventListener("click",()=>go("welcome"));
-$("primary").addEventListener("click",async()=>{
- const text=steps[current].message;
- $("prompt").hidden=false;
- let copied=false;
- try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);copied=true}}catch{}
- if(!copied){$("message").focus();$("message").select();try{copied=document.execCommand("copy")}catch{}}
- $("status").textContent=copied?"Copied. Paste it into your existing WhatsApp chat with Michelle.":"Select and copy the message shown, then paste it in your existing WhatsApp chat with Michelle.";
-});
-window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
-show(location.hash.slice(1),false);
+const A=(label,to,extra={})=>({label,to,...extra});
+const L=(label,key,extra={})=>({label,url:LINKS[key],...extra});
+const M=(label,text,extra={})=>({label,copy:text,...extra});
+const D=(label,to,id,extra={})=>A(label,to,{check:id,...extra});
+const help=(task)=>"Hey Michelle! I’m at "+task+" and need help with my next step. Can you check what’s missing?";
+const STEPS={
+ welcome:{k:"Welcome to the team",title:"One step at a time.",lead:"Where are you right now?",acts:[A("I need my life insurance license","license"),A("I already have my license","paperwork"),A("I’ve already started onboarding","jumpstart"),A("I’m not sure","unsure")]},
+ license:{k:"Start · Licensing",title:"Get your first license.",lead:"Ask Michelle for your home-state process before paying for any course, exam or license.",acts:[M("Get my licensing steps","Hey Michelle! I’m not licensed yet. Can you send the current licensing steps for my home state?",{primary:true}),A("I already have my license","paperwork")],help:help("licensing")},
+ unsure:{k:"Start · Help",title:"Let’s check your status.",lead:"No need to guess.",acts:[M("Ask Michelle for my next step","Hey Michelle! I’m not sure where I’m at in onboarding. What’s the one thing I need to do next?",{primary:true}),A("Choose my step","jumpstart")]},
+ jumpstart:{k:"Choose a stage",title:"Pick up where you left off.",lead:"Only the next task opens.",acts:[A("Contracting","paperwork"),A("Academy & licenses","academy"),A("Orientation & sign-off","orientation"),A("Systems & approval","systems"),A("My green-checkmark update","report")]},
+ paperwork:{s:0,k:"1 · Contracting",title:"Get your paperwork.",lead:"Use the official registration link. If already submitted, don’t submit twice.",acts:[L("Submit contracting information","register",{primary:true}),A("I submitted the form","documents"),L("Registration or paperwork help","support",{mini:true}),L("Contracting guide","contracting",{mini:true})],help:help("contracting form")},
+ documents:{s:0,k:"1 · Contracting",title:"Get your documents ready.",lead:"Open each item only if you need instructions.",acts:[A("Initial DocuSign + NDA","docusign"),A("AML certificate","aml"),A("E&O declarations page","eo"),A("Voided check / banking documents","bankdoc"),A("LLC paperwork (only if applicable)","llc"),A("Documents submitted","surelc",{primary:true})],help:help("contracting documents"),notice:"Use only the official secure form/email. Never post banking or ID documents in WhatsApp."},
+ docusign:{s:0,k:"1 · Contracting",title:"Sign the onboarding agreements.",lead:"Check inbox/spam for your individual DocuSign and NDA invitations. Sign both or ask Michelle to resend.",acts:[L("Open official contracting guide","contracting",{primary:true}),A("Back to documents","documents")],help:help("DocuSign and NDA")},
+ aml:{s:0,k:"1 · Contracting",title:"AML certificate.",lead:"Complete AML training from a carrier-accepted provider. Save the completion certificate for the secure contracting process.",acts:[L("Free AML · SuranceBay","aml",{primary:true}),A("Back to documents","documents")],notice:"Confirm carrier acceptance with Michelle first.",help:help("AML certificate")},
+ eo:{s:0,k:"1 · Contracting",title:"E&O declarations page.",lead:"Prepare your certificate and declarations page (minimum $1M per claim / $3M aggregate). Upload the PDF securely.",acts:[L("E&O provider · NAPA","eo",{primary:true}),A("Back to documents","documents")],notice:"Confirm accepted coverage and provider before purchasing.",help:help("E&O documents")},
+ bankdoc:{s:0,k:"1 · Contracting",title:"Banking document.",lead:"Prepare the direct-deposit form and voided check or bank verification as requested. LLC commissions need the matching business account.",acts:[L("Open official contracting guide","contracting",{primary:true}),A("Back to documents","documents")],notice:"Upload through the secure contracting channel only. Do not send banking details here.",help:help("banking document")},
+ llc:{s:0,k:"1 · Contracting",title:"LLC documents (if applicable).",lead:"Only if using an LLC or requested: prepare Articles of Organization and W-9. Confirm exact requirements with Michelle.",acts:[L("Open official contracting guide","contracting",{primary:true}),A("Back to documents","documents")],notice:"Upload only via official secure contracting channels.",help:help("LLC contracting documents")},
+ surelc:{s:0,k:"1 · Contracting",title:"Sign carrier invitations.",lead:"Watch your inbox/spam for separate SureLC carrier invitations and any corrections. Sign and submit each as directed.",acts:[L("Check my Eterna portal","portal",{primary:true}),A("I submitted the carrier paperwork","waiting"),L("Contracting support","support",{mini:true})],help:help("SureLC carrier paperwork")},
+ waiting:{s:0,k:"1 · Contracting",title:"Check your portal status.",lead:"Agent Management → Submitted Contracts. Check whether the portal says “Onboarding Complete.”",acts:[L("Open Eterna Portal","portal",{primary:true}),A("My portal says Onboarding Complete","academy"),A("Follow up on carrier contracts","carriers")],help:help("portal Onboarding Complete"),notice:"Submitted does not mean approved. Don’t restart paperwork unless Michelle tells you to.",details:["Sent to Producer: sign the emailed paperwork.","Pending Admin Approval: await administrator review.","Sent to Carrier: follow up with the carrier and get the actual appointment status.","For Eterna corrections, submit a ticket through your Eterna Portal."]},
+ carriers:{s:0,k:"1 · Carrier follow-up",title:"Which carrier are you checking?",lead:"Tap one carrier. Call, verify appointment status, then mark the result.",acts:[],extra:"carriers",help:help("carrier follow-up"),notice:"Directory from Michelle’s Oct 2026 guide; phone routes may change. Keep your NPN and registered email ready. Never send them here.",details:["Ask: Has my paperwork been received? Am I approved or pending? Any corrections? Timeline? Writing number if approved?","After you actually contacted the carriers, send Michelle the status update."]},
+ carrierfinish:{s:0,k:"1 · Carrier follow-up",title:"Send your carrier update.",lead:"Use real confirmed statuses only. Copy the follow-up confirmation only after you actually contacted your carriers.",acts:[A("Review carrier statuses","report",{primary:true,section:"carriers"}),M("Copy first follow-up confirmation","Already completed my first follow-up for appointments."),A("Continue to Academy","academy")],help:help("carrier follow-ups")},
+ academy:{s:1,k:"2 · Academy & licenses",title:"Complete Eterna Academy.",lead:"Portal must say Onboarding Complete. Sign in with email or NPN and receive a code. Finish your assigned lessons and save the certificate.",acts:[L("Open Eterna Academy","academy",{primary:true}),D("Academy completed ✓","requirements","academy"),A("Portal access isn’t ready","waiting")],help:help("Eterna Academy")},
+ requirements:{s:1,k:"2 · Academy & licenses",title:"Finish any remaining requirements.",lead:"Do each applicable item. We’ll guide you one at a time.",acts:[A("Next: carrier terminations","termination",{primary:true}),A("I’ve confirmed all requirements with Michelle","carriereligibility")],help:help("Academy and licensing requirements")},
+ termination:{s:1,k:"2 · Academy & licenses",title:"Prior carrier appointments.",lead:"If applicable, confirm and terminate required outside appointments through the official process. Get written proof.",acts:[L("Submit required termination proof","termination",{primary:true}),D("Proof submitted ✓","states","termination"),D("Michelle confirmed not applicable","states","termination",{na:true})],help:help("required carrier terminations")},
+ states:{s:1,k:"2 · State licenses",title:"Start with the states you need.",lead:"Spark can start with 10 approved states, then reach 15 within 30 days. Michelle checks what you already hold and confirms which states to add.",acts:[M("Confirm my state list with Michelle","Hey Michelle! Can you confirm the active eligible states I already have, which states I still need, and whether I should use the funding option before buying?",{primary:true}),A("Get state-license funding","funding"),A("Buy approved states","buystates"),A("See estimated costs","costs")],notice:"Count your active home-state license first if eligible. Don’t pay twice or buy states before confirmation. Licenses and appointments must both be verified.",help:help("my state-license plan")},
+ funding:{s:1,k:"2 · State licenses",title:"Need help paying for states?",lead:"The official Eterna funding form is for the 15-state target. Klarna approval is not guaranteed; this is financing, not free money.",acts:[L("Get state-license funding","states",{primary:true}),A("Michelle confirmed my funding / other arrangement","buystates"),A("See estimated costs","costs")],notice:"Approved funding is deposited into commissions, then you purchase in NIPR. If Klarna does not approve you, contact Eterna for other arrangements.",help:help("state-license funding"),details:["Eterna advertises processing of 5.99% + $0.30; actual financing terms and license costs may differ.","Funding application is not a purchase or license receipt. The 15-state funding target is not the same as the conditional 10-state launch minimum."]},
+ costs:{s:1,k:"2 · Optional estimate",title:"What could states cost?",lead:"Example only: already licensed Florida resident; actual NIPR checkout and Michelle’s approved state list determine cost.",acts:[A("Back to my state-license plan","states",{primary:true}),L("See official NIPR fee information","niprFee",{mini:true})],extra:"costs",notice:"Applying to Michigan may take 14–21 business days. Ask Michelle whether timing, carrier availability or already-held licenses favor another state.",help:help("my actual state license estimate")},
+ buystates:{s:1,k:"2 · State licenses",title:"Buy only your approved states.",lead:"After Michelle confirms the state list and any funding, purchase the applicable nonresident life licenses through NIPR.",acts:[L("Buy approved states · NIPR","nipr",{primary:true}),A("I have my NIPR purchase receipts","stateproof"),A("Confirm my state list first","states")],notice:"Do not buy the same state again. Actual fees depend on resident status, license type and current NIPR checkout.",help:help("approved state purchases")},
+ stateproof:{s:1,k:"2 · State licenses",title:"Upload your actual purchase receipts.",lead:"Use the official form. Select states purchased and attach NIPR receipts, license printouts or screenshots as requested.",acts:[L("Upload state receipts","stateproof",{primary:true}),D("Proof submitted ✓","stateverify","stateproof")],notice:"Proof of purchase does not equal an active license or appointment. The official form requires 15 of 18 to remain; conditional Spark launch at 10 requires Michelle’s approval.",help:help("state purchase receipts")},
+ stateverify:{s:1,k:"2 · State licenses",title:"Confirm your active licenses.",lead:"Michelle verifies the required active licenses and carrier appointments. Pending applications and receipts alone do not count.",acts:[M("Ask Michelle to verify active licenses","Hey Michelle! I submitted my state purchase receipts. Can you verify my active required licenses and carrier appointments, and tell me what is still pending?",{primary:true}),D("Michelle verified my required active states ✓","tools","states"),A("Continue tools while pending","tools")],notice:"Do not take calls until the licensing and appointment requirements are verified.",help:help("active state licenses")},
+ tools:{s:1,k:"2 · Academy & licenses",title:"Open your quote tools.",lead:"Confirm the Eterna underwriting & quoting tool is accessible.",acts:[L("Open underwriting & quoting","underwriting",{primary:true}),D("I have access ✓","dialpadrequest","underwriting"),L("Express Toolkit (if assigned)","express",{mini:true})],help:help("underwriting and quoting tools")},
+ dialpadrequest:{s:1,k:"2 · Academy & licenses",title:"Request Dialpad.",lead:"Eterna Portal → Inbound Stats → Request Dialpad Account. Do this before Eterna orientation registration.",acts:[L("Open Eterna Portal","portal",{primary:true}),D("Dialpad request submitted ✓","carriereligibility","dialpadrequest"),L("Look up my NPN","npn",{mini:true})],help:help("Dialpad request")},
+ carriereligibility:{s:1,k:"2 · Orientation eligibility",title:"Get three approvals verified.",lead:"Michelle verifies your VTR registration, approved onboarding group membership, and three distinct approved carrier appointments. Pending does not count.",acts:[A("Check my carrier approvals","carriers",{primary:true}),A("Michelle verified all three and cleared me","program")],help:help("three distinct approved appointments"),details:["Current Spark rules: one Tier 1 (Transamerica, Mutual of Omaha or Americo); one Tier 2 (Corebridge, Ethos or Fidelity); third any approved carrier.","Michelle / upline must verify the current requirements for your program."]},
+ program:{s:2,k:"3 · Training & sign-off",title:"Which program are you in?",lead:"Your program determines the official preparation.",acts:[A("Spark","sparkprep",{role:"Spark",primary:true}),A("Limitless / other","otherprep",{role:"Other"}),A("I’m not sure","otherprep",{role:"Unknown"})],help:help("program and orientation")},
+ sparkprep:{s:2,k:"3 · Spark prep",title:"Get ready for Eterna orientation.",lead:"Complete Inbound Orientation in Academy: every lesson, acknowledgments, carrier contracts and ≥80% certification. Meet your upline for their New Inbound Agent Submission.",acts:[L("Open Academy","academy",{primary:true}),A("Upline verified my prep","eternaorientation")],help:help("Spark pre-orientation requirements"),details:["Before registering: signed carrier contracts, requested Dialpad and saved Academy certificate for official upload.","Your upline, not this guide, submits the New Inbound Agent Submission."]},
+ otherprep:{s:2,k:"3 · Training & sign-off",title:"Confirm your program path.",lead:"Michelle / your upline will confirm the assigned orientation and sign-off process for your program.",acts:[M("Ask Michelle to confirm my path","Hey Michelle! Can you confirm my program and which orientation/sign-off requirements apply to me?",{primary:true}),A("I’ve been assigned orientation","eternaorientation")],help:help("my assigned orientation")},
+ eternaorientation:{s:2,k:"3 · Eterna orientation",title:"Register for Eterna orientation.",lead:"Open the official portal, tap New Agent Orientation. Current schedule: Mon–Thu 3–6 PM ET, register by 9 AM ET on day one; check the live date.",acts:[L("Register for Eterna orientation","signoff",{primary:true}),A("Registration done","orientation"),A("Go to Academy prep","sparkprep")],notice:"Register only after Michelle clears you. Spark: all four sessions, Academy certificate upload and signed contracts are required.",help:help("Eterna orientation registration")},
+ orientation:{s:2,k:"3 · VTR orientation",title:"Join Michelle’s training.",lead:"Join only after Michelle confirms your registration, approved onboarding group membership and three approved appointments. Use your assigned schedule.",acts:[],extra:"zoom",help:help("VTR orientation"),details:["Older training PDFs show different cohorts and holiday weeks. Use the current private invite and schedule Michelle assigns.","Eterna orientation and Michelle’s VTR training are separate requirements."]},
+ postorientation:{s:2,k:"3 · Next training step",title:"Which sign-off path applies?",lead:"Choose the path Michelle / your upline assigned.",acts:[A("Spark · Homework and mock calls","homework",{role:"Spark",primary:true}),A("Other program · Confirm with Michelle","otherprep",{role:"Other"}),A("I’m not sure","otherprep",{role:"Unknown"})],help:help("my post-orientation program")},
+ homework:{s:2,k:"3 · Spark homework",title:"Complete orientation homework.",lead:"Finish all four assigned homework uploads in Eterna Academy. They unlock Mock Calls.",acts:[L("Open Eterna Academy","academy",{primary:true}),A("All four uploaded","mockcalls"),A("My program has different requirements","otherprep")],help:help("orientation homework")},
+ mockcalls:{s:2,k:"3 · Spark mock calls",title:"Pass eight mock calls.",lead:"Real or Tough mode · ≥80% each. Practice and Retry-from-moment do not count. Use a computer, Chrome, mic and headphones.",acts:[A("Start / resume my mock calls","mocknext",{primary:true}),L("Open Academy · Mock Calls","academy"),A("I passed all eight in the official Academy","recordings")],notice:"Academy confirms passes. These buttons are a personal progress reminder, not a certification.",help:help("Academy Mock Calls")},
+ recordings:{s:2,k:"3 · Sign-off prep",title:"Make six separate recordings.",lead:"Use the approved inbound script. Record one scenario at a time with fictional information. Audio fastest; 300 MB max each.",acts:[A("Start / resume my recordings","recordnext",{primary:true}),L("Open approved script · access required","script"),L("Own Your Call · delivery practice","owncall",{mini:true}),A("I already recorded all six","sparksignoff")],help:"Hey Michelle! Can you confirm I have access to the approved inbound script and the six sign-off recording requirements?"},
+ sparksignoff:{s:2,k:"3 · Eterna sign-off",title:"Submit recordings & book sign-off.",lead:"Open the official portal → Spark Agent Sign Off. Upload all six files and choose one Zoom session: Monday 9:30 AM ET or Friday noon ET (confirm current slots).",acts:[L("Open Eterna sign-off","signoff",{primary:true}),A("I registered / attended my assigned sign-off","vtrsignoff"),A("Practice the recordings again","recordings"),L("Approved inbound script · access required","script",{mini:true})],notice:"Register with your actual email and upline, choose correct program. Keep official page open until all uploads finish. Join via its emailed Zoom link.",help:help("Eterna sign-off upload or registration")},
+ vtrsignoff:{s:2,k:"3 · VTR final sign-off",title:"Complete Michelle’s final review.",lead:"Send your green-checkmark update. Attend the mandatory VTR sign-off at the time Michelle confirms.",acts:[],extra:"vtrsignoff",help:help("VTR mandatory sign-off"),notice:"A submitted recording or an attended Zoom is not permission to start taking calls."},
+ systems:{s:3,k:"4 · Systems & approval",title:"Get your calling systems ready.",lead:"Confirm each access item in the official portal. Only mark what actually works.",acts:[A("Check my Dialpad & dashboards","systemchecks",{primary:true}),L("Open Eterna Portal","portal"),L("CRM disposition training","crm",{mini:true}),A("Send my readiness update","report")],help:help("system activation")},
+ systemchecks:{s:3,k:"4 · Systems & approval",title:"Check each system.",lead:"Confirm after it is active. Michelle / your upline confirms inbound submission.",acts:[L("Open Eterna Portal","portal",{primary:true})],extra:"systemchecks",help:help("missing Dialpad/dashboard/inbound access")},
+ final:{s:3,k:"4 · Final clearance",title:"Ready for your first call?",lead:"Send the completed readiness update and approved/pending carrier list to Michelle. Wait for explicit clearance.",acts:[A("Copy my readiness update","report",{primary:true}),M("Ask for final clearance","Hey Michelle! My readiness update is ready. Can you verify my appointments, systems and final clearance before I take any calls?")],notice:"Do not take calls until Michelle verifies your licenses, carrier appointments, systems and permission.",extra:"clearance",help:help("final clearance")},
+ report:{k:"My update · Michelle’s checklist",title:"Your green-checkmark update.",lead:"Tap one section to mark completed items. Copy the exact update when you’re ready.",acts:[],extra:"report",notice:"Your checkmarks are your own notes; official records and Michelle determine approval."}
+};
+for(let i=0;i<MOCKS.length;i++){
+ const n=i+1;STEPS["mock"+n]={s:2,k:"Spark mock call "+n+" of 8",title:MOCKS[i][0],lead:MOCKS[i][1],acts:[L("Open Academy · Mock Calls","academy",{primary:true}),A("Official pass ≥80% ✓",n===8?"recordings":"mock"+(n+1),{mock:n}),L("Review approved script · access required","script",{mini:true})],notice:"Real or Tough mode only. Read Before You Dial, start, review scoring and retry as needed.",help:help("official mock call "+n)}
+}
+for(let i=0;i<RECORDS.length;i++){
+ const n=i+1;STEPS["record"+n]={s:2,k:"Sign-off recording "+n+" of 6",title:RECORDS[i][0],lead:RECORDS[i][1],acts:[L("Open approved script · access required","script",{primary:true}),A("This recording is ready ✓",n===6?"sparksignoff":"record"+(n+1),{record:n})],notice:"Record separately. Use fictional information only. Save the file for the official sign-off portal; nothing is uploaded here.",help:"Hey Michelle! I’m working on sign-off recording "+n+". Can you help me with the approved script or recording instructions?"}
+}
+function mark(id,value=true){if(!!saved.checks[id]!==!!value)saved.clearance=false;saved.checks[id]=value;if(id==="termination"&&!value)saved.terminationNA=false;persist()}
+function markCarrier(name,value){if((saved.carriers[name]||"unknown")!==value)saved.clearance=false;saved.carriers[name]=value;persist()}
+function go(id){if(id==="mocknext"){const n=Array.from({length:8},(_,i)=>i+1).find(i=>!saved.mocks[i]);id=n?"mock"+n:"recordings"}
+ if(id==="recordnext"){const n=Array.from({length:6},(_,i)=>i+1).find(i=>!saved.recordings[i]);id=n?"record"+n:"sparksignoff"}
+ if(location.hash.slice(1)!==id){location.hash=id}else show(id,true)
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function action(a){
+ if(a.check){mark(a.check);if(a.na){if(!saved.terminationNA)saved.clearance=false;saved.terminationNA=true;persist()}else if(a.check==="termination"){if(saved.terminationNA)saved.clearance=false;saved.terminationNA=false;persist()}}
+ if(a.role){saved.role=a.role;persist()}
+ if(a.carrierMark){markCarrier(a.carrierMark,a.carrierValue)}
+ if(a.mock){saved.mocks[a.mock]=true;persist()}
+ if(a.record){saved.recordings[a.record]=true;persist()}
+ if(a.section)reportSection=a.section;
+ if(a.copy){copy(a.copy);return}
+ if(a.to){go(a.to);return}
+}
+function btn(a){const b=document.createElement(a.url?"a":"button");if(a.url){b.href=a.url;b.target="_blank";b.rel="noopener noreferrer"}else{b.type="button";b.addEventListener("click",()=>action(a))}
+ b.className=a.primary?"primary":a.mini?"mini-action":a.check&&saved.checks[a.check]?"secondary done":"choice";b.textContent=a.label;return b}
+async function copy(t){copyText=t;$("message").value=t;$("messageBox").hidden=false;let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch{}
+ if(!ok){$("message").focus();$("message").select();try{ok=document.execCommand("copy")}catch{}}
+ $("status").textContent=ok?"Copied. Paste into your existing private chat. Nothing was sent.":"Select and copy the text shown, then paste into your private chat.";
+}
+function show(id,focus){
+ if(!Object.prototype.hasOwnProperty.call(STEPS,id)&&!/^carrier-\d+$/.test(id))id="welcome";
+ let d=STEPS[id];const carrierMatch=/^carrier-(\d+)$/.exec(id);
+ if(carrierMatch){let index=+carrierMatch[1],row=CARRIERS[index];if(!row){id="carriers";d=STEPS.carriers}else d=carrierStep(row,index)}
+ if(current!==id)previous=current;current=id;
+ $("kicker").textContent=d.k;$("title").textContent=d.title;$("lead").textContent=d.lead||"";$("lead").hidden=!d.lead;
+ $("actions").replaceChildren();(d.acts||[]).forEach(a=>$("actions").append(btn(a)));
+ $("notice").hidden=!d.notice;$("notice").textContent=d.notice||"";
+ $("messageBox").hidden=true;$("status").textContent="";$("message").value="";
+ $("details").hidden=!d.details;$("details").open=false;$("detailList").replaceChildren();(d.details||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("detailList").append(li)});
+ $("helpBtn").hidden=!d.help;$("helpBtn").onclick=()=>copy(d.help);
+ $("progress").hidden=d.s===undefined;[...$("progress").querySelectorAll("button")].forEach((b,i)=>{if(i===d.s)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+ $("homeBtn").hidden=id==="welcome";$("jump").open=false;$("previous").hidden=id==="welcome"||!previous||previous===id;$("previous").onclick=()=>go(previous||"welcome");
+ $("extra").replaceChildren();$("extra").hidden=!d.extra;
+ if(d.extra==="zoom"){renderZoom($("extra"),false)}
+ if(d.extra==="vtrsignoff"){renderZoom($("extra"),true)}
+ if(d.extra==="carriers"){renderCarriers($("extra"))}
+ if(d.extra==="carrierstatus"){renderCarrierStatus($("extra"),d.carrierIndex)}
+ if(d.extra==="systemchecks"){renderSystems($("extra"))}
+ if(d.extra==="costs"){renderCosts($("extra"))}
+ if(d.extra==="report"){renderReport($("extra"))}
+ if(d.extra==="clearance"){renderClearance($("extra"))}
+ if(focus)$("title").focus({preventScroll:true});
+}
+function div(cls){let e=document.createElement("div");e.className=cls;return e}
+function renderZoom(out,signoff){
+ const acts=div("actions");
+ if(zoom){acts.append(btn({label:signoff?"Join Michelle’s sign-off Zoom":"Join Michelle’s Zoom",url:zoom,primary:true}))}
+ else acts.append(btn(M("Get Michelle’s Zoom link","Hey Michelle! Can you send my assigned "+(signoff?"final sign-off":"orientation")+" time and current Zoom invite?",{primary:true})));
+ if(signoff){acts.append(btn(A("Copy my green-checkmark update","report")),btn(D("Michelle confirmed orientation sign-off ✓","systems","signoff")))}
+ else {acts.append(btn(D("I completed VTR orientation ✓",saved.role==="Spark"?"homework":saved.role==="Other"?"otherprep":"postorientation","orientation")),btn(A("Eterna orientation registration","eternaorientation")))}
+ out.append(acts);
+}
+function renderCarriers(out){
+ let box=div("actions");
+ CARRIERS.slice(0,8).forEach((c,i)=>box.append(btn(A(c[0]+statusLabel(c[0]),"carrier-"+i))));
+ out.append(box);
+ let details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="Other carrier contacts";details.append(summary);
+ let more=div("actions");CARRIERS.slice(8).forEach((c,i)=>more.append(btn(A(c[0],"carrier-"+(i+8)))));details.append(more);out.append(details);
+ let end=div("actions");end.append(btn(A("Done with follow-up","carrierfinish")),btn(L("Contracting support request","support",{mini:true})));out.append(end);
+}
+function statusLabel(name){let s=saved.carriers[name];return s==="approved"?" · ✅":s==="pending"?" · ⏳":""}
+function carrierStep(row,i){
+ const isMail=row[1].includes("@");const url=isMail?"mailto:"+row[1]:"tel:+1"+row[1].replace(/\D/g,"");
+ const acts=[{label:isMail?"Email contracting: "+row[1]:"Call "+row[1],url,primary:true}];if(!["Transamerica","National Life Group"].includes(row[0]))acts.push({label:"Carrier’s published source",url:row[3],mini:true});
+ if(CARRIER_PORTALS[row[0]])acts.push({label:"Open agent portal · sign-in required",url:CARRIER_PORTALS[row[0]],mini:true});
+ return {s:0,k:"1 · Carrier follow-up",title:row[0],lead:row[2]+(row[4]?" · "+row[4]:""),acts,extra:"carrierstatus",carrierIndex:i,help:help(row[0]+" contracting"),notice:"From Michelle’s Oct 2026 contact guide. Confirm current routing; submission alone is not approval.",details:["Have NPN, legal name, registered email and upline ready.","Ask whether paperwork was received, approved/pending, missing corrections, expected approval and writing number. Do not store those details on this site."]};
+}
+function rowButton(label,status,onClick){let e=document.createElement("button");e.type="button";e.className="checkrow "+(status==="yes"?"yes":status==="pending"?"pending":"");const t=document.createElement("span");t.textContent=label;const f=document.createElement("span");f.className="flag";f.textContent=status==="yes"?"✅ Done":status==="pending"?"⏳ Pending":"☐ Not marked";e.append(t,f);e.addEventListener("click",onClick);return e}
+function renderCarrierStatus(out,i){const name=CARRIERS[i][0];const acts=div("actions");
+ if(APPROVALS.includes(name)){acts.append(btn({label:"Verified approved ✅",primary:true,to:"carriers",carrierMark:name,carrierValue:"approved"}));acts.append(btn({label:"Still pending ⏳",to:"carriers",carrierMark:name,carrierValue:"pending"}))}
+ acts.append(btn(A("Back to carrier list","carriers")));out.append(acts)
+}
+function renderCosts(out){const b=div("actions");const items=[["10-state launch example · 9 added","OH, MI, VA, SC, NM, TX, TN, MD and CO. Projected $312 state fees + $50.40 NIPR = $362.40."],["Suggested cost + coverage option","Swap CO for NC if Michelle confirms call coverage: projected $388.40 for nine additions (+$26). Team-wide call mix is not verified."],["15-state target · 14 added","Add AL, NC, MS, PA and GA (or if NC already included, add CO instead). GA and AZ are equally priced; Michelle confirms. Projected $817 state fees + $78.40 NIPR = $895.40. Posted financing estimate about $949.33 total before other terms or actual fees."]];items.forEach(([label,copy])=>{const d=document.createElement("details"),sum=document.createElement("summary");sum.textContent=label;const p=document.createElement("p");p.textContent=copy;d.append(sum,p);b.append(d)});out.append(b)}
+function renderSystems(out){SYSTEMS.forEach(x=>out.append(rowButton(x.text,saved.checks[x.id]?"yes":"pending",()=>{mark(x.id,!saved.checks[x.id]);show(current,false)})));const d=div("actions");d.append(btn(A("Send my update / final clearance","final")));out.append(d)}
+function renderClearance(out){let b=div("actions"),c=document.createElement("button");c.type="button";c.className="secondary "+(saved.clearance?"done":"");c.textContent=saved.clearance?"Michelle confirmed final clearance ✓":"Michelle has explicitly cleared me";c.onclick=()=>{if(saved.clearance){saved.clearance=false;persist();show(current,false);return}if(confirm("Only mark this if Michelle explicitly confirmed you are approved to take calls. This guide cannot verify or authorize that.")){saved.clearance=true;persist();show(current,false)}};b.append(c);out.append(b)}
+function reportText(){
+ function line(x){let checked=saved.checks[x.id];return (checked?"✅":"⏳")+" "+x.text+(x.id==="termination"&&checked&&saved.terminationNA?" (Not applicable — confirmed by Michelle)":"")+(x.link?"\n"+LINKS[x.link]:"")}
+ const approved=APPROVALS.filter(c=>c!=="Other"&&saved.carriers[c]==="approved"),pending=APPROVALS.filter(c=>c!=="Other"&&saved.carriers[c]==="pending"),missing=CHECK.concat(SYSTEMS).filter(x=>!saved.checks[x.id]).map(x=>x.text);
+ return "VTR × ETERNA | AGENT READINESS CHECKLIST 📋\n\n"+CHECK.map(line).join("\n\n")+"\n\nSYSTEMS & ACCESS\n\n"+SYSTEMS.map(line).join("\n\n")+"\n\nCARRIER APPROVALS\n\nMark all carriers you are currently approved with under Eterna:\n\n"+APPROVALS.map(x=>(saved.carriers[x]==="approved"?"✅":saved.carriers[x]==="pending"?"⏳":"☐")+" "+x+(x==="Other"?": [enter actual carrier name privately]":"")).join("\n")+"\n\n"+(saved.checks.carrierlist?"✅":"⏳")+" Sent Michelle the complete list of approved carriers.\n\nTotal approved carriers: "+approved.length+(saved.carriers.Other==="approved"?" named (add verified Other manually)":"")+"\n\nPending carriers: "+(pending.length?pending.join(", "):"Not marked / confirm status")+(saved.carriers.Other==="pending"?" · Other (add carrier name privately)":"")+"\n\nOutstanding requirements: "+(missing.length?missing.join(" "):"None marked pending — Michelle to verify")+"\n\nReady to start taking calls: "+(saved.clearance?"Yes — Michelle explicitly confirmed (self-reported).":"No — awaiting Michelle’s verified final clearance.")+"\n\n⚠️ All requirements must be verified and final clearance received from Michelle before going live on the phones.";
+}
+function renderReport(out){
+ const groups=div("report-groups"),sections=[["onboarding","Onboarding",CHECK.filter(x=>saved.checks[x.id]).length+"/7"],["systems","Systems & access",SYSTEMS.filter(x=>saved.checks[x.id]).length+"/6"],["carriers","Carrier approvals",APPROVALS.filter(x=>x!=="Other"&&saved.carriers[x]==="approved").length+" named approved"]];
+ sections.forEach(([id,name,count])=>{let b=document.createElement("button");b.type="button";b.className="choice";b.setAttribute("aria-expanded",String(reportSection===id));b.textContent=name+" · "+count;b.addEventListener("click",()=>{reportSection=reportSection===id?"":id;show("report",false)});groups.append(b)});
+ out.append(groups);const rows=div("rows");
+ if(reportSection==="onboarding"||reportSection==="systems"){let arr=reportSection==="onboarding"?CHECK:SYSTEMS;arr.forEach(x=>rows.append(rowButton(x.text,saved.checks[x.id]?"yes":"pending",()=>{mark(x.id,!saved.checks[x.id]);show("report",false)})))}
+ if(reportSection==="carriers"){let hint=document.createElement("p");hint.className="report-copy";hint.textContent="Tap to cycle not marked → approved → pending. Use verified appointment status only.";rows.append(hint);
+ APPROVALS.forEach(name=>{let state=saved.carriers[name]||"unknown";let b=rowButton(name==="Other"?"Other · add name privately":name,state==="approved"?"yes":state==="pending"?"pending":"unknown",()=>{markCarrier(name,state==="unknown"?"approved":state==="approved"?"pending":"unknown");show("report",false)});b.querySelector(".flag").textContent=state==="approved"?"✅ Approved":state==="pending"?"⏳ Pending":"☐ Not marked";rows.append(b)});
+ rows.append(rowButton("Sent Michelle the approved carrier list.",saved.checks.carrierlist?"yes":"pending",()=>{mark("carrierlist",!saved.checks.carrierlist);show("report",false)}));
+ let note=document.createElement("p");note.className="report-copy";note.textContent="For carrier Other or additional pending details, add the name in your private message after copying.";rows.append(note)}
+ out.append(rows);
+ let end=div("actions");let b=document.createElement("button");b.type="button";b.className="primary";b.textContent="Copy my readiness checklist ✅";b.onclick=()=>copy(reportText());end.append(b);end.append(btn(A("Back to final readiness","final")));out.append(end);
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));$("reportBtn").onclick=()=>go("report");$("homeBtn").onclick=()=>go("welcome");
+$("resetBtn").onclick=()=>{if(!confirm("Clear the checkmarks and private Zoom invite saved on this device?"))return;saved={checks:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false};persist();zoom="";try{sessionStorage.removeItem("vtr-private-zoom")}catch{}reportSection="";show(current,false);$("status").textContent="Saved checkmarks and private Zoom link cleared."};
+window.addEventListener("hashchange",()=>show(readHash(),true));
+show(readHash(),false);
 })();
 </script>
 </body>
