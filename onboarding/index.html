@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111113">
 <meta name="robots" content="noindex,nofollow">
-<title>Start here | Roman Empire · VTR</title>
-<meta name="description" content="One next step at a time for Roman Empire agent onboarding.">
+<title>Start here | VTR · Eterna</title>
+<meta name="description" content="One next step at a time for VTR agent onboarding.">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0d;--panel:#161619;--line:#353238;--gold:#e3b94e;--cream:#f5f0e6;--muted:#b7b1a6;--soft:#202024;--green:#87e5a9}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--cream);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 50% -25%,#382b13,transparent 55%),var(--bg);min-height:100svh}
@@ -78,11 +78,25 @@ select:focus-visible{outline:3px solid #fff0a5;outline-offset:3px}
 #simpleBack{font-size:13px;background:none;border:0;color:var(--muted);min-height:44px;padding:5px;text-decoration:none}
 @media(max-width:350px){.shell{padding:16px 12px}.card{padding:23px 17px 17px}.lead{font-size:14px}.primary{font-size:15px;min-height:54px}}
 
+
+.vtr-mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid #ba9560;border-radius:11px;color:#f0cf7e;font-weight:800;font-size:12px;letter-spacing:-.06em;background:linear-gradient(145deg,#302516,#161619)}
+.report-toolbar{position:sticky;top:0;z-index:10;padding:9px 0 10px;background:#18171a;box-shadow:0 6px 12px #0004;border-radius:9px;margin-bottom:13px}
+.report-toolbar .primary{min-height:49px}.report-toolbar .secondary-step{display:block;text-align:center;width:100%;min-height:38px}.report-toolbar .option-note{margin:5px 0 0;text-align:center}
+.report-list{display:grid;gap:5px}.report-heading{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin:15px 0 3px;font-weight:800}
+.report-row{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;min-height:49px;text-align:left;padding:10px 11px;border:1px solid #403c39;border-radius:10px;background:var(--soft);color:var(--cream);font-weight:650;font-size:13px;line-height:1.35}
+.report-row .report-label{min-width:0;overflow-wrap:anywhere}.report-status{flex:0 0 auto;font-size:11px;font-weight:750;white-space:nowrap;padding:5px 7px;border-radius:8px;background:#302e33;color:#c4bdb0;max-width:43%;text-align:center}
+.report-row[data-status="done"],.report-row[data-status="approved"],.report-row[data-status="na"]{border-color:#4d9164;background:#173021}.report-row[data-status="done"] .report-status,.report-row[data-status="approved"] .report-status,.report-row[data-status="na"] .report-status{color:#96eeb0;background:#234d36}
+.report-row[data-status="pending"] .report-status{color:#ffce74;background:#4a371c}
+.report-row:focus-visible{outline:3px solid #fff0a5;outline-offset:2px}
+.report-row[data-status="cleared"]{border-color:#4d9164;background:#173021}.report-row[data-status="cleared"] .report-status{color:#96eeb0;background:#234d36}
+.report-pending-action{margin:4px 0 7px 9px}.report-pending-action .mini-action{font-size:12px;min-height:39px}.report-note{font-size:12px;color:var(--muted);margin:5px 0 12px;line-height:1.35}
+@media(max-width:350px){.report-row{font-size:12px;padding:9px}.report-status{font-size:10px;padding:4px 6px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><img src="../assets/vtr-shield.svg" alt="VTR"><div><strong>Roman Empire</strong><span>New agent onboarding</span></div></div><div class="top-actions"><button id="simpleBack" type="button" aria-label="Go back" hidden>← Back</button><button class="small" id="homeBtn" type="button" hidden>Start</button></div></header>
+<header><div class="brand"><div class="vtr-mark" aria-hidden="true">VTR</div><div><strong>VTR Financial Group</strong><span>New agent onboarding</span></div></div><div class="top-actions"><button id="simpleBack" type="button" aria-label="Go back" hidden>← Back</button><button class="small" id="homeBtn" type="button" hidden>Start</button></div></header>
 <nav class="progress" id="progress" aria-label="Onboarding stages" hidden>
 <button data-nav="paperwork"><i></i>Contracting</button><button data-nav="academy"><i></i>Academy &amp; licenses</button><button data-nav="orientation"><i></i>Training &amp; sign-off</button><button data-nav="systems"><i></i>Systems &amp; approval</button>
 </nav>
@@ -94,8 +108,8 @@ select:focus-visible{outline:3px solid #fff0a5;outline-offset:3px}
 <div class="actions" id="actions"></div>
 <div class="notice" id="notice" hidden></div>
 <div id="extra" hidden></div>
-<button type="button" class="help" id="helpBtn" hidden>Ask in my onboarding chat</button>
-<div class="message" id="messageBox" hidden><label for="message">Paste in your WhatsApp chat with Roman + Michelle</label><textarea id="message" readonly rows="4"></textarea></div>
+<button type="button" class="help" id="helpBtn" hidden>Message Michelle</button>
+<div class="message" id="messageBox" hidden><label for="message">Send to Michelle in WhatsApp</label><textarea id="message" readonly rows="4"></textarea><a id="waSend" class="primary" hidden target="_blank" rel="noopener noreferrer">Message Michelle on WhatsApp</a></div>
 <p class="status" id="status" aria-live="polite"></p>
 <details id="moreOptions"><summary>Help &amp; other options</summary><div class="actions" id="otherActions"></div><p class="original-guidance" id="originalGuidance"></p><details id="details" hidden><summary>More details</summary><ul id="detailList"></ul></details></details>
 <button class="back" id="previous" type="button" hidden>← Back</button>
@@ -115,7 +129,7 @@ select:focus-visible{outline:3px solid #fff0a5;outline-offset:3px}
 </div></details>
 <noscript>Message Michelle in your existing WhatsApp chat for your one next step. JavaScript is required for this guide. Only the official Eterna portals and Michelle confirm eligibility or clearance.</noscript>
 </main>
-<footer id="footer">VTR Financial Group · Powered by Eterna<br>Checkmarks stay on this device. No documents or personal information are collected here. Only Michelle and the official systems can confirm approval.<br><button type="button" id="resetBtn" class="small">Clear my saved checkmarks &amp; Zoom link</button></footer>
+<footer id="footer">VTR Financial Group · Powered by Eterna<br>Checkmarks stay on this device. No documents or personal information are collected here. Only Michelle and the official systems can confirm approval.<br><button type="button" id="resetBtn" class="small">Clear my saved checkmarks &amp; private links</button></footer>
 </div>
 <script>
 (function(){
@@ -197,13 +211,19 @@ const RECORDS=[
  ["I need to discuss with my spouse / children","Respect the family discussion and agree on a follow-up if requested."],
  ["Paperwork-first request","Explain only the documents the carrier actually provides and when; no pressure or guarantees."]
 ];
-const KEY="vtr-onboarding-progress-v2";let saved={checks:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false,otherOpen:false};
-try{const p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&typeof p==="object")saved={...saved,...p,checks:{...p.checks},carriers:{...p.carriers},mocks:{...p.mocks},recordings:{...p.recordings}}}catch{}
+const KEY="vtr-onboarding-progress-v2";let saved={checks:{},checkStatus:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false,otherOpen:false};
+try{const p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&typeof p==="object")saved={...saved,...p,checks:{...p.checks},checkStatus:{...p.checkStatus},carriers:{...p.carriers},mocks:{...p.mocks},recordings:{...p.recordings}}}catch{}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}};
-let zoom="";let current="welcome", previous="", reportSection="", copyText="";
+let zoom="",signoffZoom="",contactWhatsApp="";let current="welcome", previous="", reportSection="", copyText="";
 function safeZoom(x){try{const u=new URL(x);return u.protocol==="https:"&&(u.hostname==="zoom.us"||u.hostname.endsWith(".zoom.us"))&&/^\/(j|my)\/[a-zA-Z0-9._-]+\/?$/.test(u.pathname)&&!u.username&&!u.password?u.href:""}catch{return ""}}
-try{zoom=safeZoom(sessionStorage.getItem("vtr-private-zoom")||"")}catch{}
-function readHash(){const raw=location.hash.slice(1);const [id,...rest]=raw.split("&");const p=new URLSearchParams(rest.join("&"));const privateZoom=safeZoom(p.get("zoom")||"");if(privateZoom){zoom=privateZoom;try{sessionStorage.setItem("vtr-private-zoom",zoom)}catch{}}
+
+function safePhone(x){const n=String(x||"").trim().replace(/^\+/,"");return /^[1-9]\d{7,14}$/.test(n)?n:""}
+function waUrl(t){return contactWhatsApp?"https://wa.me/"+contactWhatsApp+"?text="+encodeURIComponent(t||""):""}
+try{zoom=safeZoom(sessionStorage.getItem("vtr-private-zoom")||"");signoffZoom=safeZoom(sessionStorage.getItem("vtr-private-signoff-zoom")||"");contactWhatsApp=safePhone(sessionStorage.getItem("vtr-private-wa")||"")}catch{}
+function readHash(){const raw=location.hash.slice(1);const [id,...rest]=raw.split("&");const p=new URLSearchParams(rest.join("&"));const privateZoom=safeZoom(p.get("zoom")||"");const privateSignoff=safeZoom(p.get("signoffZoom")||"");const privatePhone=safePhone(p.get("wa")||"");
+ if(privateZoom){zoom=privateZoom;try{sessionStorage.setItem("vtr-private-zoom",zoom)}catch{}}
+ if(privateSignoff){signoffZoom=privateSignoff;try{sessionStorage.setItem("vtr-private-signoff-zoom",signoffZoom)}catch{}}
+ if(privatePhone){contactWhatsApp=privatePhone;try{sessionStorage.setItem("vtr-private-wa",contactWhatsApp)}catch{}}
  if(rest.length){const dst=privateZoom&&id==="orientation"?"mh-training":id||"welcome";history.replaceState(null,"",location.pathname+location.search+"#"+dst);return dst;}
  return id||"welcome";
 }
@@ -211,7 +231,7 @@ const A=(label,to,extra={})=>({label,to,...extra});
 const L=(label,key,extra={})=>({label,url:LINKS[key],...extra});
 const M=(label,text,extra={})=>({label,copy:text,...extra});
 const D=(label,to,id,extra={})=>A(label,to,{check:id,...extra});
-const help=(task)=>"Hey Roman and Michelle! I’m at "+task+". What do I need to do next?";
+const help=(task)=>"Hey Michelle! I’m at "+task+". What do I need to do next?";
 const STEPS={
  welcome:{k:"Welcome to the team",title:"One step at a time.",lead:"Where are you right now?",acts:[A("I need my life insurance license","license"),A("I already have my license","paperwork"),A("I’ve already started onboarding","jumpstart"),A("I’m not sure","unsure")]},
  license:{k:"Start · Licensing",title:"Get your first license.",lead:"Ask Michelle for your home-state process before paying for any course, exam or license.",acts:[M("Get my licensing steps","Hey Michelle! I’m not licensed yet. Can you send the current licensing steps for my home state?",{primary:true}),A("I already have my license","paperwork")],help:help("licensing")},
@@ -254,7 +274,7 @@ const STEPS={
  systems:{s:3,k:"4 · Systems & approval",title:"Get your calling systems ready.",lead:"Confirm each access item in the official portal. Only mark what actually works.",acts:[A("Check my Dialpad & dashboards","systemchecks",{primary:true}),L("Open Eterna Portal","portal"),L("CRM disposition training","crm",{mini:true}),A("Send my readiness update","report")],help:help("system activation")},
  systemchecks:{s:3,k:"4 · Systems & approval",title:"Check each system.",lead:"Confirm after it is active. Michelle / your upline confirms inbound submission.",acts:[L("Open Eterna Portal","portal",{primary:true})],extra:"systemchecks",help:help("missing Dialpad/dashboard/inbound access")},
  final:{s:3,k:"4 · Final clearance",title:"Ready for your first call?",lead:"Send the completed readiness update and approved/pending carrier list to Michelle. Wait for explicit clearance.",acts:[A("Copy my readiness update","report",{primary:true}),M("Ask for final clearance","Hey Michelle! My readiness update is ready. Can you verify my appointments, systems and final clearance before I take any calls?")],notice:"Do not take calls until Michelle verifies your licenses, carrier appointments, systems and permission.",extra:"clearance",help:help("final clearance")},
- report:{k:"My update · Michelle’s checklist",title:"Your green-checkmark update.",lead:"Tap one section to mark completed items. Copy the exact update when you’re ready.",acts:[],extra:"report",notice:"Your checkmarks are your own notes; official records and Michelle determine approval."}
+ report:{k:"My update · Michelle’s checklist",title:"Your readiness checklist.",lead:"Tap one section to mark completed items. Copy the exact update when you’re ready.",acts:[],extra:"report",notice:"Your checkmarks are your own notes; official records and Michelle determine approval."}
 };
 for(let i=0;i<MOCKS.length;i++){
  const n=i+1;STEPS["mock"+n]={s:2,k:"Spark mock call "+n+" of 8",title:MOCKS[i][0],lead:MOCKS[i][1],acts:[L("Open Academy · Mock Calls","academy",{primary:true}),A("Official pass ≥80% ✓",n===8?"recordings":"mock"+(n+1),{mock:n}),L("Review approved script · access required","script",{mini:true})],notice:"Real or Tough mode only. Read Before You Dial, start, review scoring and retry as needed.",help:help("official mock call "+n)}
@@ -297,61 +317,61 @@ const essentialDone={
 LINKS.register="https://vtrcontracting.netlify.app/#request-new";
 const stepsV4 = {
  welcome:{title:"Do you have your life insurance license?",lead:"",acts:[A("Yes","npncheck",{primary:true}),A("Not yet","license")]},
- license:{title:"Get your first license.",lead:"Roman and Michelle will tell you what to do in your state.",acts:[M("Get my licensing steps","Hey Roman and Michelle! I live in [state] and need my first life insurance license. What’s the next step?",{primary:true}),A("I have my license now","npncheck")]},
+ license:{title:"Get your first license.",lead:"Michelle will tell you what to do in your state.",acts:[M("Get my licensing steps","Hey Michelle! I live in [state] and need my first life insurance license. What’s the next step?",{primary:true}),A("I have my license now","npncheck")]},
  npncheck:{k:"Start · Your producer number",title:"Do you know your NPN?",lead:"NPN is your insurance producer number.",acts:[A("Yes","paperwork",{primary:true}),A("Not yet","npnlookup")]},
  npnlookup:{k:"Start · Your producer number",title:"Find your NPN.",lead:"Use your real name. Do not guess a number.",acts:[L("Look up my NPN","npn",{primary:true}),A("I checked","npnresult")]},
  npnresult:{k:"Start · Your producer number",title:"Did you find your NPN?",lead:"",acts:[A("Yes","paperwork",{primary:true}),A("No, still waiting","npnwait")]},
- npnwait:{k:"Start · Waiting",title:"Still waiting for your NPN?",lead:"Ask what you can study while you wait. Don’t pay twice.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! I passed / got my license, but I can’t find my NPN yet. What should I do while I wait? Can I study before training?",{primary:true}),A("Check my NPN again","npnlookup")]},
- paperwork:{title:"Was your first form sent?",lead:"Roman may have sent it for you. Only send it once.",acts:[A("Yes","intakestatus",{primary:true}),A("No","intake")]},
+ npnwait:{k:"Start · Waiting",title:"Still waiting for your NPN?",lead:"Ask what you can study while you wait. Don’t pay twice.",acts:[M("Ask Michelle","Hey Michelle! I passed / got my license, but I can’t find my NPN yet. What should I do while I wait? Can I study before training?",{primary:true}),A("Check my NPN again","npnlookup")]},
+ paperwork:{title:"Was your first form sent?",lead:"Your recruiter may have sent it for you. Only send it once.",acts:[A("Yes","intakestatus",{primary:true}),A("No","intake")]},
  intake:{s:0,k:"1 · Contracting",title:"Send your first form.",lead:"Tap Option 1 · New Agent. Submit the linked form once.",acts:[L("Open the new agent form","register",{primary:true}),A("Form sent","intakestatus")]},
  intakestatus:{s:0,k:"1 · Contracting",title:"Did Michelle get your form?",lead:"Look for the confirmation email or request ID.",acts:[A("Yes","aml",{primary:true}),A("Not sure / not showing","intakewaiting")]},
- intakewaiting:{s:0,k:"1 · Waiting",title:"Form sent but not showing?",lead:"Keep any receipt or email. Don’t send it again yet.",acts:[M("Ask Roman + Michelle to check","Hey Roman and Michelle! I / Roman already sent the new agent form, but I’m not sure you received it. Can you check before I submit anything again? I can send the receipt in our chat.",{primary:true}),A("Get papers ready while I wait","aml")]},
+ intakewaiting:{s:0,k:"1 · Waiting",title:"Form sent but not showing?",lead:"Keep any receipt or email. Don’t send it again yet.",acts:[M("Ask Michelle to check","Hey Michelle! I or my recruiter already sent the new agent form, but I’m not sure you received it. Can you check before I submit anything again? I can send the receipt in our chat.",{primary:true}),A("Get papers ready while I wait","aml")]},
  documents:{title:"Get your papers ready.",lead:"First, your AML course and agent insurance.",acts:[A("Start with AML","aml",{primary:true}),A("All papers sent","surelc")]},
  aml:{title:"Get your AML certificate.",lead:"AML is anti-money-laundering training. Use an accepted course and save the PDF.",acts:[L("Open free AML course","aml",{primary:true}),A("I have my certificate","eo")]},
  eo:{title:"Get your agent insurance.",lead:"E&O is agent insurance. Proof must show $1M / $3M limits and dates.",acts:[L("See E&O provider","eo",{primary:true}),A("I have my E&O proof","docusign")]},
- docusign:{title:"Sign your emailed papers.",lead:"Sign both DocuSign and NDA. Check your email and spam.",acts:[A("Both signed","bankdoc",{primary:true}),M("Missing the email?","Hey Roman and Michelle! Can you resend my DocuSign / NDA invite if I still need it?")]},
+ docusign:{title:"Sign your emailed papers.",lead:"Sign both DocuSign and NDA. Check your email and spam.",acts:[A("Both signed","bankdoc",{primary:true}),M("Missing the email?","Hey Michelle! Can you resend my DocuSign / NDA invite if I still need it?")]},
  bankdoc:{title:"Get your bank papers.",lead:"Direct-deposit form + voided check or bank letter. Use your secure invite.",acts:[A("Bank papers ready","llcchoice",{primary:true}),L("See the bank paper guide","contracting")]},
  llcchoice:{title:"Are you paid through an LLC?",lead:"If you’re paid as yourself, choose No.",acts:[A("No","surelc",{primary:true}),A("Yes","llc")]},
  llc:{title:"Get your LLC papers.",lead:"If asked: Articles of Organization and W-9. Send securely.",acts:[L("See LLC paper guide","contracting",{primary:true}),A("LLC papers ready","surelc")]},
  surelc:{title:"Sign each carrier invite.",lead:"You sign the emails from SureLC. Michelle checks approvals.",acts:[L("Open Eterna Portal","portal",{primary:true}),A("All invited papers sent","waiting")]},
  waiting:{title:"Check your portal.",lead:"Look for “Onboarding Complete.” Don’t start over if it’s pending.",acts:[L("Open Eterna Portal","portal",{primary:true}),A("I checked","portalstatus")]},
  portalstatus:{s:0,k:"1 · Contracting",title:"Does it say Onboarding Complete?",lead:"",acts:[A("Yes","academy",{primary:true}),A("No, still waiting","portalwaiting")]},
- portalwaiting:{s:0,k:"1 · Waiting",title:"Still waiting on your portal?",lead:"Ask what is missing and when to check back. Don’t send the form again.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! My Eterna portal still does not say Onboarding Complete. Can you check what is missing and tell me when to check again?",{primary:true}),A("Check carrier status","carriers")]},
+ portalwaiting:{s:0,k:"1 · Waiting",title:"Still waiting on your portal?",lead:"Ask what is missing and when to check back. Don’t send the form again.",acts:[M("Ask Michelle","Hey Michelle! My Eterna portal still does not say Onboarding Complete. Can you check what is missing and tell me when to check again?",{primary:true}),A("Check carrier status","carriers")]},
  academy:{title:"Finish Eterna Academy.",lead:"Sign in with email or NPN. Use the code sent to you.",acts:[L("Open Eterna Academy","academy",{primary:true}),A("Done or stuck?","academystatus")]},
  academystatus:{s:1,k:"2 · Academy",title:"Did you finish Academy?",lead:"Save your certificate when you pass.",acts:[D("Yes, I finished","termination","academy",{primary:true}),A("No, I’m stuck","academyblocked")]},
  academyblocked:{s:1,k:"2 · Academy",title:"Does it ask for carrier proof?",lead:"You must use real approved-carrier proof.",acts:[A("Yes","carrierproofcheck",{primary:true}),A("Something else","academyhelp")]},
- academyhelp:{s:1,k:"2 · Academy",title:"Get help with Academy.",lead:"Send a screenshot of the error in your onboarding chat. No private ID or bank papers.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! I’m stuck in Academy. Can you help me with the next step? I can share a screenshot of the error (no private ID/bank details).",{primary:true}),A("Back to Academy","academy")]},
+ academyhelp:{s:1,k:"2 · Academy",title:"Get help with Academy.",lead:"Send a screenshot of the error in your onboarding chat. No private ID or bank papers.",acts:[M("Ask Michelle","Hey Michelle! I’m stuck in Academy. Can you help me with the next step? I can share a screenshot of the error (no private ID/bank details).",{primary:true}),A("Back to Academy","academy")]},
  carrierproofcheck:{s:1,k:"2 · Academy",title:"Do you have approved carrier proof?",lead:"An approval email or portal screenshot may help. Pending does not count.",acts:[A("Yes","carrierproof",{primary:true}),A("No, still waiting","carrierwait")]},
  carrierproof:{s:1,k:"2 · Academy",title:"Show real carrier proof.",lead:"Ask Michelle which approved proof Academy accepts. Never upload made-up proof.",acts:[L("Open Academy proof step","academy",{primary:true}),A("Proof sent / check Academy","academy")]},
- carrierwait:{s:1,k:"2 · Waiting",title:"Waiting on carrier approval?",lead:"Ask what you can finish now and when to check back. Don’t skip Academy.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! Academy asks for carrier proof but I’m still waiting on approvals. Can you tell me what proof counts, which carriers are still pending, what I can work on now and when to check back?",{primary:true}),A("Check carrier status","carriers")]},
+ carrierwait:{s:1,k:"2 · Waiting",title:"Waiting on carrier approval?",lead:"Ask what you can finish now and when to check back. Don’t skip Academy.",acts:[M("Ask Michelle","Hey Michelle! Academy asks for carrier proof but I’m still waiting on approvals. Can you tell me what proof counts, which carriers are still pending, what I can work on now and when to check back?",{primary:true}),A("Check carrier status","carriers")]},
  requirements:{title:"Check old carrier contracts.",lead:"",acts:[A("Continue","termination",{primary:true})]},
  termination:{title:"Do you have old carrier contracts?",lead:"Contracts from another life insurance agency, not customer policies.",acts:[A("Yes","terminationproof",{primary:true}),A("No","terminationna")]},
  terminationproof:{s:1,k:"2 · Carrier contracts",title:"Upload old contract proof.",lead:"End only outside carrier appointments Michelle confirms. Keep written proof.",acts:[L("Upload termination proof","termination",{primary:true}),A("Proof uploaded","terminationvtr")]},
  terminationvtr:{s:1,k:"2 · Carrier contracts",title:"Email the same proof to VTR.",lead:"Send written carrier proof, not customer or banking details.",acts:[{label:"Email VTR contracting",url:"mailto:vtrcontractingid@gmail.com?subject=VTR%20Carrier%20Termination%20Proof",primary:true},D("Proof emailed","states","termination")]},
- terminationna:{s:1,k:"2 · Carrier contracts",title:"Check if you need proof.",lead:"Only skip this if Michelle says it does not apply to you.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! I have no old outside life insurance carrier contracts. Can you confirm termination proof does not apply to me?",{primary:true}),D("Michelle confirmed no proof needed","states","termination",{na:true})]},
- states:{title:"Which states do you need?",lead:"Your active home-state license may count. Don’t pay twice.",acts:[M("Ask for my state list","Hey Roman and Michelle! Which states do I already have that count, and which do I still need to buy? Please confirm before I pay.",{primary:true}),A("My list is confirmed","statecheck")]},
+ terminationna:{s:1,k:"2 · Carrier contracts",title:"Check if you need proof.",lead:"Only skip this if Michelle says it does not apply to you.",acts:[M("Ask Michelle","Hey Michelle! I have no old outside life insurance carrier contracts. Can you confirm termination proof does not apply to me?",{primary:true}),D("Michelle confirmed no proof needed","states","termination",{na:true})]},
+ states:{title:"Which states do you need?",lead:"Your active home-state license may count. Don’t pay twice.",acts:[M("Ask for my state list","Hey Michelle! Which states do I already have that count, and which do I still need to buy? Please confirm before I pay.",{primary:true}),A("My list is confirmed","statecheck")]},
  statecheck:{s:1,k:"2 · State licenses",title:"Do you need to buy more states?",lead:"You apply for the licenses. Michelle checks which ones count.",acts:[A("Yes","fundingchoice",{primary:true}),A("No, Michelle checked","stateproofdecision")]},
  stateproofdecision:{s:1,k:"2 · State licenses",title:"Does Michelle need proof of your current licenses?",lead:"Show Michelle your active licenses. Do not buy them again.",acts:[A("Yes","stateproofexisting",{primary:true}),A("No","stateverify")]},
  stateproofexisting:{s:1,k:"2 · State licenses",title:"Show your active licenses.",lead:"Use your real license printouts or screenshots only if Michelle asks.",acts:[L("Upload existing license proof","stateproof",{primary:true}),D("Proof sent","stateverify","stateproof")]},
  fundingchoice:{title:"Need help paying for states?",lead:"Funding is money you pay back.",acts:[A("Yes","funding",{primary:true}),A("No","buystates")]},
- funding:{title:"Apply for state funding.",lead:"This financing is for the 15-state goal. Approval is not promised.",acts:[L("Open funding form","states",{primary:true}),A("Funding / payment confirmed","buystates")]},
+ funding:{title:"Apply for state funding.",lead:"The funding form requires 15 states. Ask Michelle which you need before paying.",acts:[L("Open funding form","states",{primary:true}),A("Funding / payment confirmed","buystates")]},
  costs:{title:"See a state cost example.",lead:"Florida resident example only. Your actual price can differ.",acts:[A("Back to my state list","states",{primary:true})]},
  buystates:{title:"Buy the states on your list.",lead:"NIPR: Initial → Non-Resident States → Life only. Florida example: OH, MI, VA, SC, NM, TX, TN, MD, CO (or NC). Use only Michelle’s confirmed list.",acts:[L("Open NIPR","nipr",{primary:true}),A("I have my receipts","stateproof")]},
  stateproof:{title:"Upload your NIPR receipts.",lead:"Send real purchase receipts, not Klarna approval.",acts:[L("Upload state receipts","stateproof",{primary:true}),D("Receipts sent","stateverify","stateproof")]},
- stateverify:{title:"Are your state licenses active?",lead:"A receipt is not an active license. Michelle checks your states and appointments.",acts:[M("Ask Michelle to check","Hey Roman and Michelle! Can you verify my active state licenses AND carrier appointments, and tell me what is still pending?",{primary:true}),D("Michelle verified my states","tools","states")]},
+ stateverify:{title:"Are your state licenses active?",lead:"A receipt is not an active license. Michelle checks your states and appointments.",acts:[M("Ask Michelle to check","Hey Michelle! Can you verify my active state licenses AND carrier appointments, and tell me what is still pending?",{primary:true}),D("Michelle verified my states","tools","states")]},
  tools:{title:"Open your quote tool.",lead:"Check that it works.",acts:[L("Open quote tool","underwriting",{primary:true}),D("It works","dialpadrequest","underwriting")]},
  dialpadrequest:{title:"Request Dialpad.",lead:"In Eterna Portal: CRM → Live Sales Dashboard → Request Dialpad.",acts:[L("Open Eterna Portal","portal",{primary:true}),A("Sent it or can't find the button","dialpadstatus")]},
  dialpadstatus:{s:1,k:"2 · Dialpad",title:"Did you send the Dialpad request?",lead:"If you sent it already, don’t send it again.",acts:[D("Yes","dialpadwaiting","dialpadrequest",{primary:true}),A("No / button missing","dialpadhelp")]},
  dialpadwaiting:{s:1,k:"2 · Dialpad",title:"Did the Dialpad email arrive?",lead:"Check email and spam. Request sent is not active access.",acts:[A("Yes","carriereligibility",{primary:true}),A("No, still waiting","dialpadhelp")]},
- dialpadhelp:{s:1,k:"2 · Dialpad",title:"Missing the Dialpad email or button?",lead:"Don’t send another request. Ask Michelle to check.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! I’m missing the Dialpad email or the request button. Can you verify whether my request was received and what I should do next? I don’t want to submit it twice.",{primary:true}),A("Keep checking carrier approvals","carriereligibility")]},
+ dialpadhelp:{s:1,k:"2 · Dialpad",title:"Missing the Dialpad email or button?",lead:"Don’t send another request. Ask Michelle to check.",acts:[M("Ask Michelle","Hey Michelle! I’m missing the Dialpad email or the request button. Can you verify whether my request was received and what I should do next? I don’t want to submit it twice.",{primary:true}),A("Keep checking carrier approvals","carriereligibility")]},
  carriereligibility:{title:"Get three carriers approved.",lead:"Michelle checks your registration, approved group and 3 approved carriers. Pending does not count.",acts:[A("Check my carrier approvals","carriers",{primary:true}),A("Michelle cleared all 3","program")]},
  carrierfinish:{title:"Update your carrier status.",lead:"Send only the real status you checked.",acts:[A("Review carrier statuses","report",{primary:true,section:"carriers"}),A("Back to my next step","carrierReturn")]},
  program:{title:"Are you in Spark?",lead:"If you don’t know, ask your onboarding chat.",acts:[A("Yes","sparkprep",{role:"Spark",primary:true}),A("No","otherprep",{role:"Other"})]},
  sparkprep:{title:"Get ready for Eterna class.",lead:"Pass Inbound Orientation at 80%+. Your upline sends your new inbound form.",acts:[L("Open Academy","academy",{primary:true}),A("My upline checked it","eternaorientation")]},
- otherprep:{title:"Check your training plan.",lead:"Ask which class and sign-off you need.",acts:[M("Ask Roman + Michelle","Hey Roman and Michelle! Which program am I in and which training/sign-off should I attend?",{primary:true}),A("My plan is confirmed","otherclass")]},
+ otherprep:{title:"Check your training plan.",lead:"Ask which class and sign-off you need.",acts:[M("Ask Michelle","Hey Michelle! Which program am I in and which training/sign-off should I attend?",{primary:true}),A("My plan is confirmed","otherclass")]},
  otherclass:{s:2,k:"3 · Your assigned class",title:"Which class did Michelle assign?",lead:"Use the program and time she confirms.",acts:[A("Eterna class","eternaorientation",{primary:true}),A("Michelle’s class","orientation")]},
  otherafterclass:{s:2,k:"3 · Your assigned class",title:"Did you finish every assigned class?",lead:"Only the classes Michelle says you need.",acts:[A("Yes","othersignoff",{primary:true}),A("No, another class","otherclass")]},
- othersignoff:{s:2,k:"3 · Your assigned sign-off",title:"Finish your assigned sign-off.",lead:"Michelle tells you which sign-off your program needs.",acts:[M("Ask for my sign-off link","Hey Roman and Michelle! I finished my assigned classes. Which sign-off do I need for my program? Please confirm the session and link.",{primary:true}),D("Michelle confirmed my sign-off","systems","signoff")]},
+ othersignoff:{s:2,k:"3 · Your assigned sign-off",title:"Finish your assigned sign-off.",lead:"Michelle tells you which sign-off your program needs.",acts:[M("Ask for my sign-off link","Hey Michelle! I finished my assigned classes. Which sign-off do I need for my program? Please confirm the session and link.",{primary:true}),D("Michelle confirmed my sign-off","systems","signoff")]},
  eternaorientation:{title:"Book your Eterna class.",lead:"Tap New Agent Orientation after Michelle clears you. This is not Michelle’s team class.",acts:[L("Open Eterna class sign-up","signoff",{primary:true}),A("I registered","eternaattendance")]},
  eternaattendance:{s:2,k:"3 · Eterna class",title:"Attend your Eterna classes.",lead:"Attend your assigned sessions. If times overlap, ask Michelle which to attend.",acts:[L("Check my Eterna class","signoff",{primary:true}),A("All assigned classes done","orientation")]},
  orientation:{title:"Join Michelle’s team class.",lead:"Follow every assigned session. If times overlap, ask Michelle which to attend."},
@@ -363,8 +383,8 @@ const stepsV4 = {
  vtrsignoff:{title:"Finish Michelle’s sign-off.",lead:"Attend the session Michelle confirms. Wait for her final review."},
  systems:{title:"Check your calling tools.",lead:"Only mark tools that work.",acts:[A("Check my access","systemchecks",{primary:true})]},
  systemchecks:{title:"Check each tool.",lead:"Tap only if it works."},
- final:{title:"Get final clearance.",lead:"Do not take calls until Michelle says you’re cleared.",acts:[A("Send my readiness update","report",{primary:true}),M("Ask for final clearance","Hey Roman and Michelle! Can you verify my licenses, carrier approvals and tools and tell me when I am cleared to take calls?")]},
- report:{title:"Your progress update.",lead:"Mark what is really done. Send the update to Michelle."}
+ final:{title:"Get final clearance.",lead:"Do not take calls until Michelle says you’re cleared.",acts:[A("Send my readiness update","report",{primary:true}),M("Ask for final clearance","Hey Michelle! Can you verify my licenses, carrier approvals and tools and tell me when I am cleared to take calls?")]},
+ report:{title:"Your readiness checklist.",lead:"Tap each row to change its status."}
 };
 const v4Questions=new Set(["welcome","npncheck","npnresult","paperwork","intakestatus","portalstatus","academystatus","academyblocked","carrierproofcheck","termination","statecheck","stateproofdecision","fundingchoice","llcchoice","dialpadstatus","dialpadwaiting","program","postorientation","otherclass","otherafterclass"]);
 const v4Next={license:"I have my license now",npnlookup:"I checked",npnwait:"Check my NPN again",intake:"Form sent",intakewaiting:"Get papers ready while I wait",documents:"All papers sent",aml:"I have my certificate",eo:"I have my E&O proof",docusign:"Both signed",bankdoc:"Bank papers ready",llc:"LLC papers ready",surelc:"All invited papers sent",waiting:"I checked",portalwaiting:"Check carrier status",academy:"Done or stuck?",academyhelp:"Back to Academy",carrierproof:"Proof sent / check Academy",carrierwait:"Check carrier status",terminationproof:"Proof uploaded",terminationvtr:"Proof emailed",terminationna:"Michelle confirmed no proof needed",states:"My list is confirmed",funding:"Funding / payment confirmed",buystates:"I have my receipts",stateproof:"Receipts sent",stateproofexisting:"Proof sent",stateverify:"Michelle verified my states",tools:"It works",dialpadrequest:"Sent it or can't find the button",dialpadhelp:"Keep checking carrier approvals",carriereligibility:"Michelle cleared all 3",carrierfinish:"Back to my next step",sparkprep:"My upline checked it",otherprep:"My plan is confirmed",othersignoff:"Michelle confirmed my sign-off",eternaorientation:"I registered",eternaattendance:"All assigned classes done",homework:"All four sent",mockcalls:"I passed all 8 in Academy",recordings:"All six ready",sparksignoff:"I attended my sign-off"};
@@ -387,64 +407,66 @@ const keepInMenu={
  stateverify:[A("Show existing license proof if asked","stateproofexisting"),A("Check tools while waiting","tools")],
  carriereligibility:[A("Waiting on carrier proof","carrierwait")],
  program:[A("I’m not sure","otherprep")],
- otherclass:[A("All assigned classes already done","othersignoff"),M("Not sure which class","Hey Roman and Michelle! Can you confirm which class or classes I need to attend?")],
+ otherclass:[A("All assigned classes already done","othersignoff"),M("Not sure which class","Hey Michelle! Can you confirm which class or classes I need to attend?")],
  othersignoff:[A("Michelle’s sign-off if assigned","vtrsignoff")],
  postorientation:[A("I’m not sure","otherprep")],
- orientation:[M("I need a different session","Hey Roman and Michelle! I cannot make my assigned VTR session. What is the next available session? Is it Zoom or in person?")],
- eternaorientation:[M("I need a different class time","Hey Roman and Michelle! I cannot make my assigned Eterna class. Can you confirm the next session and how to attend?")],
- vtrsignoff:[M("I need a different sign-off time","Hey Roman and Michelle! Can you confirm the next available VTR sign-off session?")],
+ orientation:[M("I need a different session","Hey Michelle! I cannot make my assigned VTR session. What is the next available session? Is it Zoom or in person?")],
+ eternaorientation:[M("I need a different class time","Hey Michelle! I cannot make my assigned Eterna class. Can you confirm the next session and how to attend?")],
+ vtrsignoff:[M("I need a different sign-off time","Hey Michelle! Can you confirm the next available VTR sign-off session?")],
  homework:[A("My program is different","otherprep")],
  mockcalls:[L("Open Academy · Mock Calls","academy")],
- recordings:[M("Ask for the current script","Hey Roman and Michelle! Can you send me the current approved inbound script to practice and record?"),L("Own Your Call practice","owncall",{mini:true}),L("Approved script link (if it opens)","script")],
+ recordings:[M("Ask for the current script","Hey Michelle! Can you send me the current approved inbound script to practice and record?"),L("Own Your Call practice","owncall",{mini:true}),L("Approved script link (if it opens)","script")],
 };
 for(let n=1;n<=6;n++){
- const step=STEPS["record"+n];step.acts=[A("I saved this recording",n===6?"sparksignoff":"record"+(n+1),{record:n,primary:true}),M("Need the current script?","Hey Roman and Michelle! Can you send me the current approved inbound script for my sign-off recordings?")];
+ const step=STEPS["record"+n];step.acts=[A("I saved this recording",n===6?"sparksignoff":"record"+(n+1),{record:n,primary:true}),M("Need the current script?","Hey Michelle! Can you send me the current approved inbound script for my sign-off recordings?")];
  essentialDone["record"+n]="Need the current script?";
  keepInMenu["record"+n]=[L("Approved script link (if it opens)","script"),L("Own Your Call practice","owncall",{mini:true})];
 }
 const safeOldLinks=new Set(["contracting","support","aml","eo","portal","underwriting","express","crm","script","owncall","niprFee","npn","signoff","academy","receipt"]);
 let carrierReturn="waiting",reportReturn="welcome",reportRequestedSection="";
-STEPS.intake.details=["Have your real NPN, new VTR email, assigned training date, state/license details and any old writing numbers. Roman or Michelle handles manager approval.","The request is recorded only when the linked official Google Form is sent. Keep the confirmation email or request ID.","VTR asks for requests at least seven calendar days before training. If your assigned session is closer, ask Michelle; don’t assume you can start tomorrow."];
+STEPS.intake.details=["Have your real NPN, new VTR email, assigned training date, state/license details and any old writing numbers. Your recruiter or upline handles manager approval.","The request is recorded only when the linked official Google Form is sent. Keep the confirmation email or request ID.","VTR asks for requests at least seven calendar days before training. If your assigned session is closer, ask Michelle; don’t assume you can start tomorrow."];
 STEPS.portalwaiting.details=["Use Option 2 in the VTR contracting support center for missing portal/carrier access. Follow up on an existing unresolved ticket after 72+ hours; ask Michelle which request type applies. Don’t re-submit the new agent form."];
 STEPS.terminationvtr.details=["Only outside life insurance carrier appointments; never cancel a customer’s insurance policy. Save the written proof and use the official email subject VTR Carrier Termination Proof. Michelle confirms which proof is required."];
 STEPS.dialpadrequest.details=[...(STEPS.dialpadrequest.details||[]),"Michelle’s current instruction: Eterna Portal → CRM → Live Sales Dashboard → Request Dialpad. Older instructions use Inbound Stats; if your button is gone or the path differs, ask in your onboarding chat. Don’t submit twice."];
 STEPS.eo.details=[...(STEPS.eo.details||[]),"Save your certificate and declarations page (PDF) showing limits and policy dates. Confirm acceptable coverage/provider before buying."];
 STEPS.bankdoc.details=[...(STEPS.bankdoc.details||[]),"Use the forms in your secure contracting invite, not this site or WhatsApp. Individual or business account must match the payee. If you use an LLC, Michelle will confirm company papers and W-9."];
 STEPS.surelc.details=[...(STEPS.surelc.details||[]),"You may receive separate invites for each carrier. If you need a transfer, add it to the official application notes and ask Michelle. If portal sign-in rejects your email/phone before the SureLC emails arrive, don’t sign up again; ask Michelle."];
-STEPS.states.details=[...(STEPS.states.details||[]),"Spark conditional launch is 10 active approved states; reach 15 within 30 days. Michelle confirms actual eligible licenses and appointments. Funding form requires 15 and approval is not guaranteed."];
+STEPS.states.details=[...(STEPS.states.details||[]),"Michelle’s welcome asks for 10 starter states and the remaining 8 within 30 days; the Eterna Spark proof form says 15 of 18 to remain. Follow the requirement Michelle confirms for your program. Funding form requires 15; approval is not guaranteed."];
 STEPS.sparkprep.details=[...(STEPS.sparkprep.details||[]),"Your upline, not you, submits the official New Inbound Agent Submission. Do not send a separate duplicate form. Ask your upline to confirm it is done."];
 STEPS.orientation.details=[...(STEPS.orientation.details||[]),"If assigned a three-day VTR cohort, register for and attend all three sessions. Dates vary; Michelle confirms the actual Zoom or in-person session. Do not assume an Eterna class is the same training."];
 
 
 /* Michelle-only default. Prior detailed routes are available only for actual blockers. */
-const mhMain=new Set(["welcome","mh-carriers","mh-requirements","mh-training","mh-script","mh-practice","mh-update","mh-needed","mh-docs"]);
+const mhMain=new Set(["welcome","mh-carriers","mh-requirements","mh-training","mh-script","mh-practice","mh-signoff","mh-vtr-review","mh-update","mh-needed","mh-docs"]);
 let contextReturn="",contextEnd=[];
 const H=(label,to,ends=[])=>A(label,to,{context:true,ends});
 const mainV5={
- welcome:{k:"1 of 7 · Onboarding",title:"Finish your onboarding email.",lead:"Sign the forms and send any missing papers through your secure link.",acts:[A("My onboarding forms are done","mh-carriers",{primary:true})],help:"Hey Roman and Michelle! I’m finishing the onboarding email. Can you check what is still missing?",details:["Only do AML, E&O, bank or LLC documents if they are missing or requested. Sign your DocuSign/NDA and individual SureLC carrier invites. Never send banking or identity papers in WhatsApp."]},
- "mh-carriers":{k:"2 of 7 · Carriers",title:"Send your carrier forms.",lead:"Sign every SureLC invite. Sent is not the same as approved.",acts:[L("Open Eterna Portal","portal",{primary:true}),A("All my carrier forms are sent","mh-training")],help:"Hey Roman and Michelle! Can you check if any SureLC forms are missing, and which of my appointments are approved or pending?",details:["Finish emailed agreements and all SureLC applications before your assigned Michelle training week. Michelle verifies registration, group membership and three distinct approved carriers before the separate official Eterna class when required. Pending is not approved."]},
- "mh-requirements":{k:"5 of 7 · During training",title:"Finish what’s still missing.",lead:"Do only the items Michelle says are still open.",acts:[A("Michelle checked my requirements","mh-practice",{primary:true}),A("I still need to finish something","mh-needed")],help:"Hey Roman and Michelle! What is the one item I still need to finish during my training week?",details:["During training, Michelle checks Academy; applicable outside carrier termination proof; 10 active states and receipts; carrier approvals; Dialpad request and access; quote tool; and upline submission (your upline handles that). Spark conditional launch requires 10 approved active states, then 15 within 30 days. Follow the assigned class date; these items are not an invented gate to Michelle’s own class. Never purchase twice or submit fake proof."]},
- "mh-docs":{k:"1 of 7 · Only if missing",title:"What paper is missing?",lead:"Pick only the one you still need.",acts:[],extra:"mhdocs",help:"Hey Roman and Michelle! Can you confirm which onboarding paper I am still missing?"},
- "mh-needed":{k:"5 of 7 · Only if missing",title:"What are you missing?",lead:"Pick only the item Michelle told you to finish.",acts:[],extra:"mhneeded",help:"Hey Roman and Michelle! I’m not sure which requirement is missing. What is the one thing I should finish next?"},
- "mh-training":{k:"3 of 7 · Michelle’s training",title:"Join Michelle’s class.",lead:"Follow your assigned time. If classes overlap, ask Michelle.",acts:[],extra:"zoom",help:"Hey Roman and Michelle! Can you confirm my assigned VTR class and Zoom link? If I have a conflict, what is the next time?",details:["Attend all the sessions Michelle assigns. Eterna’s class is a separate requirement if your program requires it. Use actual assigned dates and do not double-book."]},
- "mh-script":{k:"4 of 7 · Script",title:"Get Michelle’s script.",lead:"Use the current approved script. If it won’t open, ask Michelle.",acts:[L("Open Michelle’s script","script",{primary:true}),A("I have my script","mh-requirements")],help:"Hey Roman and Michelle! The inbound class script won’t open. Can you give me access to the current approved script?",details:["This is the official Inbound Class Script linked by VTR Resource Hub. Access may be required. Do not use real client details while practicing."]},
- "mh-practice":{k:"6 of 7 · Sign-off",title:"Complete Michelle’s sign-off.",lead:"Finish your classes. Record a practice call for Michelle.",acts:[],extra:"vtrsignoff",help:"Hey Roman and Michelle! Can you confirm which practice or recordings my program requires, and the sign-off time?",details:["Only if assigned Spark: four homework uploads, eight official Academy mock passes in Real/Tough mode (80%+), six separate recordings, official Spark Agent Sign Off and assigned Zoom. Other programs follow Michelle’s actual requirements. Practice with fictional details only."]},
- "mh-update":{k:"7 of 7 · Final update",title:"Send your green-check update.",lead:"Wait until Michelle says you can take calls.",acts:[A("Review & copy my update","report",{primary:true}),M("Ask for final clearance","Hey Roman and Michelle! Can you verify my active licenses, approved carriers, training and tools and tell me when I’m cleared to take calls?")],help:"Hey Roman and Michelle! Can you confirm what is outstanding and when I’m cleared for calls?",details:["Green checkmarks are your own notes. Michelle and official systems determine approval. Never take calls before her explicit final clearance."]}
+ welcome:{k:"1 of 7 · Onboarding",title:"Finish your onboarding email.",lead:"Sign the forms and send any missing papers through your secure link.",acts:[A("My onboarding forms are done","mh-carriers",{primary:true})],help:"Hey Michelle! I’m finishing the onboarding email. Can you check what is still missing?",details:["Only do AML, E&O, bank or LLC documents if they are missing or requested. Sign your DocuSign/NDA and individual SureLC carrier invites. Never send banking or identity papers in WhatsApp."]},
+ "mh-carriers":{k:"2 of 7 · Carriers",title:"Send your carrier forms.",lead:"Sign every SureLC invite. Sent is not the same as approved.",acts:[L("Open Eterna Portal","portal",{primary:true}),A("All my carrier forms are sent","mh-training")],help:"Hey Michelle! Can you check if any SureLC forms are missing, and which of my appointments are approved or pending?",details:["Finish emailed agreements and all SureLC applications before your assigned Michelle training week. Michelle verifies registration, group membership and three distinct approved carriers before the separate official Eterna class when required. Pending is not approved."]},
+ "mh-requirements":{k:"5 of 7 · During training",title:"Finish what’s still missing.",lead:"Do only the items Michelle says are still open.",acts:[A("Michelle checked my requirements","mh-practice",{primary:true}),A("I still need to finish something","mh-needed")],help:"Hey Michelle! What is the one item I still need to finish during my training week?",details:["During training, Michelle checks Academy; applicable outside carrier termination proof; 10 active states and receipts; carrier approvals; Dialpad request and access; quote tool; and upline submission (your upline handles that). Michelle’s welcome asks 10 starter states and remaining 8 within 30 days; Spark’s official proof form says 15 of 18 to remain. Follow your assigned program requirement before paying. Follow the assigned class date; these items are not an invented gate to Michelle’s own class. Never purchase twice or submit fake proof."]},
+ "mh-docs":{k:"1 of 7 · Only if missing",title:"What paper is missing?",lead:"Pick only the one you still need.",acts:[],extra:"mhdocs",help:"Hey Michelle! Can you confirm which onboarding paper I am still missing?"},
+ "mh-needed":{k:"5 of 7 · Only if missing",title:"What are you missing?",lead:"Pick only the item Michelle told you to finish.",acts:[],extra:"mhneeded",help:"Hey Michelle! I’m not sure which requirement is missing. What is the one thing I should finish next?"},
+ "mh-training":{k:"3 of 7 · Michelle’s training",title:"Join Michelle’s class.",lead:"Follow your assigned time. If classes overlap, ask Michelle.",acts:[],extra:"zoom",help:"Hey Michelle! Can you confirm my assigned VTR class and Zoom link? If I have a conflict, what is the next time?",details:["Attend all the sessions Michelle assigns. Eterna’s class is a separate requirement if your program requires it. Use actual assigned dates and do not double-book."]},
+ "mh-script":{k:"4 of 7 · Script",title:"Get Michelle’s script.",lead:"Use the current approved script. If it won’t open, ask Michelle.",acts:[L("Open Michelle’s script","script",{primary:true}),A("I have my script","mh-requirements")],help:"Hey Michelle! The inbound class script won’t open. Can you give me access to the current approved script?",details:["This is the official Inbound Class Script linked by VTR Resource Hub. Access may be required. Do not use real client details while practicing."]},
+ "mh-practice":{k:"6 of 7 · Before sign-off",title:"Get ready for Michelle’s sign-off.",lead:"Finish your classes. Record a practice call for Michelle.",acts:[A("Update my checkmarks","report",{primary:true}),A("My assigned sign-off","mh-signoff")],help:"Hey Michelle! Can you confirm which practice or recordings my program requires, and the sign-off time?",details:["Only if assigned Spark: four homework uploads, eight official Academy mock passes in Real/Tough mode (80%+), six separate recordings, official Spark Agent Sign Off and assigned Zoom. Other programs follow Michelle’s actual requirements. Practice with fictional details only."]},
+ "mh-signoff":{k:"6 of 7 · Sign-off",title:"Complete your assigned sign-off.",lead:"Michelle’s review and Eterna sign-off are separate.",acts:[A("Michelle’s review / Zoom","mh-vtr-review",{primary:true}),L("Open Eterna sign-off (if assigned)","signoff")],help:"Hey Michelle! Which sign-off do I need, and what is my assigned time?"},
+ "mh-vtr-review":{k:"6 of 7 · Michelle’s review",title:"Join Michelle’s sign-off.",lead:"Use the separate time and link Michelle confirms.",acts:[],extra:"vtrsignoff",help:"Hey Michelle! Can you confirm my assigned sign-off time and Zoom link?"},
+ "mh-update":{k:"7 of 7 · Final update",title:"Send your green-check update.",lead:"Wait until Michelle says you can take calls.",acts:[A("Update checkmarks","report",{primary:true}),M("Ask for final clearance","Hey Michelle! Can you verify my active licenses, approved carriers, training and tools and tell me when I’m cleared to take calls?")],help:"Hey Michelle! Can you confirm what is outstanding and when I’m cleared for calls?",details:["Green checkmarks are your own notes. Michelle and official systems determine approval. Never take calls before her explicit final clearance."]}
 };
 for(const [id,d] of Object.entries(mainV5))STEPS[id]={...d,s:undefined,v2Lead:"",v2Notice:""};
 questionIds.delete("welcome");
-Object.assign(essentialDone,{"mh-carriers":"All my carrier forms are sent","mh-requirements":"I still need to finish something","mh-training":"I have my class time","mh-script":"I have my script","mh-practice":"Michelle confirmed my sign-off","mh-update":"Ask for final clearance"});
+Object.assign(essentialDone,{"mh-carriers":"All my carrier forms are sent","mh-requirements":"I still need to finish something","mh-training":"I have my class time","mh-script":"I have my script","mh-practice":"My assigned sign-off","mh-signoff":"Open Eterna sign-off (if assigned)","mh-vtr-review":"Michelle confirmed my sign-off","mh-update":"Ask for final clearance"});
 delete oldActions.welcome;
 keepInMenu.welcome=[
- M("Missing my email or NPN","Hey Roman and Michelle! I can’t find my onboarding email or NPN. Can you tell me what to do next?"),
+ M("Missing my email or NPN","Hey Michelle! I can’t find my onboarding email or NPN. Can you tell me what to do next?"),
  A("Missing one paper","mh-docs")
 ];
 keepInMenu["mh-carriers"]=[H("Check carrier status","carriers"),H("Portal says pending","portalwaiting",["academy"]),H("Missing carrier invites","surelc",["waiting"])];
-keepInMenu["mh-requirements"]=[H("Assigned Eterna class","eternaorientation",["orientation"])];
-keepInMenu["mh-training"]=[D("I finished all assigned sessions","mh-script","orientation"),H("Assigned Eterna class","eternaorientation",["orientation"]),M("I need another class time","Hey Roman and Michelle! I can’t make my assigned session. Can you confirm the next available class?")];
+keepInMenu["mh-requirements"]=[];
+keepInMenu["mh-training"]=[D("I finished all assigned sessions","mh-script","orientation"),H("Assigned Eterna class","eternaorientation",["orientation"]),M("I need another class time","Hey Michelle! I can’t make my assigned session. Can you confirm the next available class?")];
 keepInMenu["mh-script"]=[L("Own Your Call practice","owncall",{mini:true})];
-keepInMenu["mh-practice"]=[D("I finished my assigned classes","mh-practice","orientation"),H("Spark homework or practice assigned","homework",["vtrsignoff"]),H("Spark recordings assigned","recordings",["vtrsignoff"]),H("Eterna Spark sign-off assigned","sparksignoff",["vtrsignoff"]),L("Own Your Call practice","owncall",{mini:true})];
-keepInMenu["mh-update"]=[H("Check calling tools","systems",["final"]),H("Michelle confirmed final clearance","final"),H("Check carrier approval list","carriers")];
+keepInMenu["mh-practice"]=[H("Spark homework / mocks (if assigned)","homework",["vtrsignoff"]),H("Spark recordings (if assigned)","recordings",["vtrsignoff"])];
+keepInMenu["mh-update"]=[];
 const docsV5=[["aml","AML certificate",["eo"]],["eo","E&O insurance proof",["docusign"]],["docusign","Signed agreement / NDA",["bankdoc"]],["bankdoc","Bank paper",["llcchoice"]],["llc","LLC paper",["surelc"]],["surelc","Carrier invite",["waiting"]]];
 function renderMhDocs(out){const pick=document.createElement("select");pick.setAttribute("aria-label","Choose missing paper");const blank=document.createElement("option");blank.value="";blank.textContent="Choose one paper";pick.append(blank);for(const [id,label] of docsV5){let o=document.createElement("option");o.value=id;o.textContent=label;pick.append(o)}pick.onchange=()=>{const item=docsV5.find(x=>x[0]===pick.value);if(item){contextReturn="welcome";contextEnd=item[2];go(item[0])}};out.append(pick)}
 const neededV5=[
@@ -461,10 +483,10 @@ function renderMhNeeded(out){
  const pick=document.createElement("select");pick.setAttribute("aria-label","Choose missing requirement");const empty=document.createElement("option");empty.value="";empty.textContent="Choose one item";pick.append(empty);
  neededV5.forEach(([id,label])=>{const o=document.createElement("option");o.value=id;o.textContent=label;pick.append(o)});
  pick.onchange=()=>{const r=neededV5.find(x=>x[0]===pick.value);if(r){contextReturn="mh-requirements";contextEnd=r[2];go(r[0])}};out.append(pick);
- const helpBtn=btn(M("Not sure? Ask Michelle","Hey Roman and Michelle! What is the one item still missing during training?"));helpBtn.className="secondary-step";out.append(helpBtn);
+ const helpBtn=btn(M("Not sure? Ask Michelle","Hey Michelle! What is the one item still missing during training?"));helpBtn.className="secondary-step";out.append(helpBtn);
 }
 
-function mark(id,value=true){if(!!saved.checks[id]!==!!value)saved.clearance=false;saved.checks[id]=value;if(id==="termination"&&!value)saved.terminationNA=false;persist()}
+function mark(id,value=true){const prior=checkState(id);const next=value?"done":"pending";if(prior!==next)saved.clearance=false;saved.checks[id]=value;saved.checkStatus=saved.checkStatus||{};saved.checkStatus[id]=next;if(id==="termination"&&!value)saved.terminationNA=false;persist()}
 function markCarrier(name,value){if((saved.carriers[name]||"unknown")!==value)saved.clearance=false;saved.carriers[name]=value;persist()}
 function go(id){if(id==="mh-return"){id=contextReturn||"welcome";contextReturn="";contextEnd=[];}if(id==="carrierReturn")id=carrierReturn||"waiting";if(id==="reportReturn")id=reportReturn||"welcome";if(mhMain.has(id)&&id!=="mh-needed"&&id!==contextReturn){contextReturn="";contextEnd=[];}if(id==="carriers"&&!/^carrier-/.test(current)&&current!=="carrierfinish"&&current!=="carriers")carrierReturn=current;if(id==="report"&&current!=="report"){reportReturn=current;if(!reportSection){reportIndex=0;reportAll=false}}if(id==="systemchecks"){const i=SYSTEMS.findIndex(x=>!saved.checks[x.id]);systemIndex=i<0?0:i}if(id==="mocknext"){const n=Array.from({length:8},(_,i)=>i+1).find(i=>!saved.mocks[i]);id=n?"mock"+n:"recordings"}
  if(id==="recordnext"){const n=Array.from({length:6},(_,i)=>i+1).find(i=>!saved.recordings[i]);id=n?"record"+n:"sparksignoff"}
@@ -482,24 +504,25 @@ function action(a){
  if(a.copy){copy(a.copy);return}
  if(a.to){if(contextReturn&&contextEnd.includes(a.to)&&!mhMain.has(current)){const back=contextReturn;contextReturn="";contextEnd=[];go(back);return}go(a.to);return}
 }
-function btn(a){const b=document.createElement(a.url?"a":"button");if(a.url){b.href=a.url;b.target="_blank";b.rel="noopener noreferrer"}else{b.type="button";b.addEventListener("click",()=>action(a))}
+function btn(a){const href=a.url||(a.copy&&waUrl(a.copy));const b=document.createElement(href?"a":"button");if(href){b.href=href;b.target="_blank";b.rel="noopener noreferrer"}else{b.type="button";b.addEventListener("click",()=>action(a))}
  b.className=a.primary?"primary":a.mini?"mini-action":a.check&&saved.checks[a.check]?"secondary done":"choice";b.textContent=a.label;b.setAttribute("aria-label",a.label);return b}
-async function copy(t){copyText=t;$("message").value=t;$("messageBox").hidden=false;let ok=false;
+function messageMichelle(t){const u=waUrl(t);if(u)window.open(u,"_blank","noopener,noreferrer");else copy(t)}
+async function copy(t){copyText=t;$("message").value=t;$("messageBox").hidden=false;const send=$("waSend");if(send){send.hidden=!contactWhatsApp;send.href=waUrl(t)||"#";}let ok=false;
  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch{}
  if(!ok){$("message").focus();$("message").select();try{ok=document.execCommand("copy")}catch{}}
- $("status").textContent=ok?"Copied. Paste in your WhatsApp onboarding chat with Roman + Michelle.":"Copy the text below into your WhatsApp onboarding chat with Roman + Michelle.";
+ $("status").textContent=ok?"Copied. Paste into Michelle’s WhatsApp chat.":"Copy the text below into Michelle’s WhatsApp chat.";const r=$("reportCopyNotice");if(r)r.textContent=ok?"Copied ✓":"Select the text and copy it.";
 }
 function show(id,focus){
  if(!Object.prototype.hasOwnProperty.call(STEPS,id)&&!/^carrier-(?:result-)?\d+$/.test(id))id="welcome";
  let d=STEPS[id];const resultMatch=/^carrier-result-(\d+)$/.exec(id),carrierMatch=/^carrier-(\d+)$/.exec(id);if(resultMatch){const i=+resultMatch[1],row=CARRIERS[i];if(!row){id="carriers";d=STEPS.carriers}else d=carrierResultStep(row,i)}
  if(carrierMatch){let index=+carrierMatch[1],row=CARRIERS[index];if(!row){id="carriers";d=STEPS.carriers}else d=carrierStep(row,index)}
- if(id==="eternaattendance"&&saved.role==="Other")d={...d,acts:[d.acts[0],A("All assigned classes done","otherafterclass")]};if(current!==id){previous=current;if(id==="report"){reportReturn=current||"welcome";reportSection=reportRequestedSection||"";reportIndex=0;reportAll=!!reportRequestedSection;reportRequestedSection=""}}current=id;$("screen").dataset.stage=id;
+ if(id==="mh-training"&&!zoom)d={...d,lead:"Use your class invite. If missing, message Michelle."};if(id==="mh-vtr-review"&&!signoffZoom)d={...d,lead:"Use your separate sign-off invite or ask Michelle."};if(id==="eternaattendance"&&saved.role==="Other")d={...d,acts:[d.acts[0],A("All assigned classes done","otherafterclass")]};if(current!==id){previous=current;if(id==="report"){reportReturn=current||"welcome";reportSection=reportRequestedSection||"";reportIndex=0;reportAll=!!reportRequestedSection;reportRequestedSection="";activePending=""}}current=id;$("screen").dataset.stage=id;
  $("kicker").textContent=d.k;$("title").textContent=d.title;$("lead").textContent=d.lead||"";$("lead").hidden=!d.lead;
  $("actions").replaceChildren();(d.acts||[]).forEach(a=>$("actions").append(btn(a)));
  $("notice").hidden=!d.notice;$("notice").textContent=d.notice||"";
  $("messageBox").hidden=true;$("status").textContent="";$("message").value="";
  $("details").hidden=!d.details;$("details").open=false;$("detailList").replaceChildren();(d.details||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;$("detailList").append(li)});
- $("helpBtn").hidden=!d.help;$("helpBtn").onclick=()=>copy(d.help);
+ $("helpBtn").hidden=!d.help; $("helpBtn").onclick=()=>messageMichelle(d.help);
  $("progress").hidden=d.s===undefined;[...$("progress").querySelectorAll("button")].forEach((b,i)=>{if(i===d.s)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
  $("homeBtn").hidden=id==="welcome";$("jump").open=false;$("previous").hidden=id==="welcome"||!previous||previous===id;$("previous").onclick=()=>go(previous||"welcome");
  if($("extra").parentElement!==$("screen"))$("screen").insertBefore($("extra"),$("moreOptions"));$("extra").replaceChildren();$("extra").hidden=!d.extra;
@@ -521,9 +544,9 @@ function show(id,focus){
 function simplifyScreen(id,d){
  const options=$("moreOptions"),other=$("otherActions");other.replaceChildren();options.open=false;
  const guide=$("originalGuidance"),details=$("details");guide.textContent=[d.v2Lead,d.v2Notice,d.notice].filter(Boolean).join(" ");guide.hidden=!guide.textContent||guide.textContent===d.lead;details.hidden=guide.hidden&&!(d.details&&d.details.length);details.open=false;details.insertBefore(guide,$("detailList"));details.insertBefore($("notice"),$("detailList"));$("notice").hidden=true;
- $("helpBtn").hidden=!d.help&&id!=="welcome";if(id==="welcome")$("helpBtn").onclick=()=>copy("Hey Roman! Can you add me to my onboarding WhatsApp chat with you and Michelle?");
+ $("helpBtn").hidden=!d.help&&id!=="welcome";$("helpBtn").textContent=contactWhatsApp?"Message Michelle on WhatsApp":"Copy message for Michelle";if(id==="welcome")$("helpBtn").onclick=()=>messageMichelle("Hey Michelle! Can you help me find my onboarding WhatsApp chat?");
  options.insertBefore($("helpBtn"),other);
- let hint=$("chatHint");if(!hint){hint=document.createElement("p");hint.id="chatHint";hint.className="option-note";hint.textContent="Can’t find the WhatsApp chat with Roman + Michelle? Ask Roman to add you.";}options.insertBefore(hint,other);
+ let hint=$("chatHint");if(!hint){hint=document.createElement("p");hint.id="chatHint";hint.className="option-note";hint.textContent="Open your existing WhatsApp chat with Michelle. If missing, ask your recruiter to connect you.";}options.insertBefore(hint,other);
  const shown=[...$("actions").children];let visible=shown.find(b=>b.classList.contains("primary"))||shown[0];let next=(questionIds.has(id)||/^carrier-result-/.test(id))?shown[1]:shown.find(b=>b!==visible&&(b.textContent===essentialDone[id]||(/^mock\d+$/.test(id)&&b.textContent.startsWith("Official pass"))||(/^record\d+$/.test(id)&&b.textContent.startsWith("This recording"))));
  if(visible){visible.className="primary";if(next){next.className=(questionIds.has(id)||/^carrier-result-/.test(id))?"choice":"secondary-step"}}
  for(const b of shown){if(b!==visible&&b!==next)other.append(b)}
@@ -540,8 +563,7 @@ function simplifyScreen(id,d){
  if(id==="jumpstart"){for(const z of [...$("actions").children])z.remove();const pick=makeStepSelect("Choose your step");$("actions").append(pick)}
  if(id==="carriers")other.append(btn(L("Contracting help","support",{mini:true})));
  if(id==="report"){
-  const done=[...extra.querySelectorAll("button")].find(x=>x.textContent==="Done reviewing");if(done)other.prepend(done);
-  const select=document.createElement("select");select.setAttribute("aria-label","Check any section");[["","Copy update"],["onboarding","Onboarding"],["systems","Calling tools"],["carriers","Carrier approvals"]].forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o)});select.value=reportSection;select.onchange=()=>{reportAll=true;reportSection=select.value;reportIndex=0;show("report",false)};other.append(select);other.append(btn(A("Back to my next step","reportReturn")));
+   other.append(btn(A("Back to my step","reportReturn")));
  }else if(id!=="welcome"&&!mhMain.has(id))other.append(btn(A("My progress update","report")));
  if(id==="systemchecks"){for(const z of [...$("actions").children])other.prepend(z);const row=extra.querySelector(".checkrow");if(row)row.classList.add("primary");const prev=[...extra.querySelectorAll("button")].find(x=>x.textContent==="Previous access item");if(prev)other.append(prev)}
  // Older official reference links still exist, but only in a closed second layer.
@@ -549,8 +571,8 @@ function simplifyScreen(id,d){
  const existingURLs=new Set([...$("actions").querySelectorAll("a"),...other.querySelectorAll("a")].map(x=>x.href));
  const allowedURLs=new Set([...safeOldLinks].map(k=>LINKS[k]));for(const old of (oldActions[id]||[])){if(old.url&&allowedURLs.has(old.url)&&!existingURLs.has(old.url)){list.append(btn(old));existingURLs.add(old.url)}}
  if(d.extra==="carrierstatus"){for(const link of [...extra.querySelectorAll("a")])if(!existingURLs.has(link.href)){list.append(link);existingURLs.add(link.href)}}
- resources.hidden=!list.children.length;options.append(details,resources,$("jump"));$("jump").open=false;$("jump").hidden=mhMain.has(id);
- let privacy=$("privacy");if(!privacy){privacy=document.createElement("details");privacy.id="privacy";const t=document.createElement("summary");t.textContent="Privacy / clear saved progress";privacy.append(t,$("footer"))}privacy.open=false;privacy.hidden=mhMain.has(id)&&!["welcome","mh-training","mh-update"].includes(id);options.append(privacy);
+ resources.hidden=!list.children.length;options.append(details,resources,$("jump"));$("jump").open=false;$("jump").hidden=mhMain.has(id)||id==="report";
+ let privacy=$("privacy");if(!privacy){privacy=document.createElement("details");privacy.id="privacy";const t=document.createElement("summary");t.textContent="Privacy / clear saved progress";privacy.append(t,$("footer"))}privacy.open=false;privacy.hidden=mhMain.has(id)&&!["welcome","mh-training","mh-vtr-review","mh-update"].includes(id);options.append(privacy);
  $("simpleBack").hidden=id==="welcome";$("simpleBack").textContent=contextReturn&&!mhMain.has(id)?"← My step":"← Back";$("simpleBack").onclick=()=>go(contextReturn&&!mhMain.has(id)?"mh-return":previous&&previous!==id?previous:"welcome");$("homeBtn").hidden=id==="welcome";$("progress").querySelectorAll("button").forEach(z=>{z.tabIndex=-1;z.setAttribute("aria-disabled","true")});
 }
 const jumpRoutes=[["paperwork","First form"],["npncheck","Find NPN"],["aml","AML / E&O papers"],["waiting","Waiting for portal"],["carriers","Carrier approvals"],["academy","Academy"],["states","State licenses"],["orientation","Michelle’s class"],["eternaorientation","Eterna class"],["homework","Assignments / practice"],["recordings","Recordings"],["vtrsignoff","Michelle’s sign-off"],["systems","Calling tools"],["report","My progress update"]];
@@ -558,9 +580,9 @@ function makeStepSelect(label){const pick=document.createElement("select");pick.
 function div(cls){let e=document.createElement("div");e.className=cls;return e}
 function renderZoom(out,signoff){
  const acts=div("actions");
- if(zoom){acts.append(btn({label:signoff?"Join Michelle’s sign-off Zoom":"Join Michelle’s Zoom",url:zoom,primary:true}))}
- else acts.append(btn(M("Get Michelle’s Zoom link","Hey Michelle! Can you send my assigned "+(signoff?"final sign-off":"orientation")+" time and current Zoom invite?",{primary:true})));
- if(signoff&&current==="mh-practice"){acts.append(btn(D("Michelle confirmed my sign-off","mh-update","signoff")))}
+ const meeting=signoff?signoffZoom:zoom;if(meeting){acts.append(btn({label:signoff?"Join Michelle’s sign-off Zoom":"Join Michelle’s Zoom",url:meeting,primary:true}))}
+ else acts.append(btn(M(signoff?"Ask Michelle for sign-off link":"Ask Michelle for Zoom link","Hey Michelle! Can you send my assigned "+(signoff?"final sign-off":"orientation")+" time and current Zoom invite?",{primary:true})));
+ if(signoff&&current==="mh-vtr-review"){acts.append(btn(D("Michelle confirmed my sign-off","mh-update","signoff")))}
  else if(signoff){acts.append(btn(A("Copy my green-checkmark update","report")),btn(D("Michelle confirmed my sign-off","systems","signoff")))}
  else if(current==="mh-training"){acts.append(btn(A("I have my class time","mh-script")))}
  else {acts.append(btn(D("I finished all assigned classes",saved.role==="Spark"?"homework":saved.role==="Other"?"otherafterclass":"postorientation","orientation")),btn(A("Eterna orientation registration","eternaorientation")))}
@@ -580,7 +602,7 @@ function carrierStep(row,i){
  if(CARRIER_PORTALS[row[0]])acts.push({label:"Open agent portal · sign-in required",url:CARRIER_PORTALS[row[0]],mini:true});
  return {s:0,k:"1 · Carrier follow-up",title:row[0],lead:row[2]+(row[4]?" · "+row[4]:""),acts,extra:"carrierstatus",carrierIndex:i,help:help(row[0]+" contracting"),notice:"From Michelle’s Oct 2026 contact guide. Confirm current routing; submission alone is not approval.",details:["Have NPN, legal name, registered email and upline ready.","Ask whether paperwork was received, approved/pending, missing corrections, expected approval and writing number. Do not store those details on this site."]};
 }
-function carrierResultStep(row,i){const name=row[0];if(APPROVALS.includes(name))return {s:0,k:"1 · Carrier result",title:"Is "+name+" approved?",lead:"Only choose Approved if the carrier says so.",acts:[{label:"Approved",primary:true,to:"carriers",carrierMark:name,carrierValue:"approved"},{label:"Still pending",to:"carriers",carrierMark:name,carrierValue:"pending"}],help:help("carrier result")};return {s:0,k:"1 · Carrier result",title:"Tell Michelle the real result.",lead:"Use the carrier’s actual name and status.",acts:[M("Copy my update","Hey Roman and Michelle! I checked "+name+". My status is: [approved / pending / needs action].",{primary:true}),A("Back to carriers","carriers")],help:help("carrier result")}}
+function carrierResultStep(row,i){const name=row[0];if(APPROVALS.includes(name))return {s:0,k:"1 · Carrier result",title:"Is "+name+" approved?",lead:"Only choose Approved if the carrier says so.",acts:[{label:"Approved",primary:true,to:"carriers",carrierMark:name,carrierValue:"approved"},{label:"Still pending",to:"carriers",carrierMark:name,carrierValue:"pending"}],help:help("carrier result")};return {s:0,k:"1 · Carrier result",title:"Tell Michelle the real result.",lead:"Use the carrier’s actual name and status.",acts:[M("Copy my update","Hey Michelle! I checked "+name+". My status is: [approved / pending / needs action].",{primary:true}),A("Back to carriers","carriers")],help:help("carrier result")}}
 function rowButton(label,status,onClick){let e=document.createElement("button");e.type="button";e.className="checkrow "+(status==="yes"?"yes":status==="pending"?"pending":"");const t=document.createElement("span");t.textContent=label;const f=document.createElement("span");f.className="flag";f.textContent=status==="yes"?"✅ Done":status==="pending"?"⏳ Pending":"☐ Not marked";e.append(t,f);e.addEventListener("click",onClick);return e}
 function renderCarrierStatus(out,i){const name=CARRIERS[i][0];const acts=div("actions");
  if(APPROVALS.includes(name)){acts.append(btn({label:"Verified approved ✅",primary:true,to:"carriers",carrierMark:name,carrierValue:"approved"}));acts.append(btn({label:"Still pending ⏳",to:"carriers",carrierMark:name,carrierValue:"pending"}))}
@@ -601,26 +623,61 @@ function reportText(){
  const approved=APPROVALS.filter(c=>c!=="Other"&&saved.carriers[c]==="approved"),pending=APPROVALS.filter(c=>c!=="Other"&&saved.carriers[c]==="pending"),missing=CHECK.concat(SYSTEMS).filter(x=>!saved.checks[x.id]).map(x=>x.text);
  return "VTR × ETERNA | AGENT READINESS CHECKLIST 📋\n\n"+CHECK.map(line).join("\n\n")+"\n\nSYSTEMS & ACCESS\n\n"+SYSTEMS.map(line).join("\n\n")+"\n\nCARRIER APPROVALS\n\nMark all carriers you are currently approved with under Eterna:\n\n"+APPROVALS.map(x=>(saved.carriers[x]==="approved"?"✅":saved.carriers[x]==="pending"?"⏳":"☐")+" "+x+(x==="Other"?": [enter actual carrier name privately]":"")).join("\n")+"\n\n"+(saved.checks.carrierlist?"✅":"⏳")+" Sent Michelle the complete list of approved carriers.\n\nTotal approved carriers: "+approved.length+(saved.carriers.Other==="approved"?" named (add verified Other manually)":"")+"\n\nPending carriers: "+(pending.length?pending.join(", "):"Not marked / confirm status")+(saved.carriers.Other==="pending"?" · Other (add carrier name privately)":"")+"\n\nOutstanding requirements: "+(missing.length?missing.join(" "):"None marked pending — Michelle to verify")+"\n\nReady to start taking calls: "+(saved.clearance?"Yes — Michelle explicitly confirmed (self-reported).":"No — awaiting Michelle’s verified final clearance.")+"\n\n⚠️ All requirements must be verified and final clearance received from Michelle before going live on the phones.";
 }
-let reportIndex=0,reportAll=false;
+
+let reportIndex=0,reportAll=false,activePending="";
 const reportSections=["onboarding","systems","carriers"];
-function reportEntries(section){return section==="onboarding"?CHECK:section==="systems"?SYSTEMS:APPROVALS.concat(["carrierlist"])}
-function reportUnfinished(section,x){if(section==="carriers"&&x!=="carrierlist")return !saved.carriers[x]||saved.carriers[x]==="unknown"||saved.carriers[x]==="pending";return !saved.checks[x==="carrierlist"?"carrierlist":x.id]}
-function advanceReport(section,index,all){
- let j=reportSections.indexOf(section);if(j<0)j=0;for(let i=j;i<reportSections.length;i++){let key=reportSections[i],arr=reportEntries(key);for(let k=i===j?index+1:0;k<arr.length;k++){if(all||reportUnfinished(key,arr[k])){reportSection=key;reportIndex=k;return true}}}reportSection="";reportIndex=0;return false;
+function checkState(id){if(id==="termination"&&saved.checks[id]&&saved.terminationNA)return "na";if(saved.checks[id])return "done";return saved.checkStatus?.[id]==="pending"||Object.prototype.hasOwnProperty.call(saved.checks,id)&&saved.checkStatus?.[id]!=="unknown"?"pending":"unknown"}
+function cycleCheck(id){const prev=checkState(id);let next=prev==="unknown"?"pending":prev==="pending"?"done":prev==="done"?"unknown":"unknown";
+ if(id==="termination"&&prev==="done"){next=confirm("Did Michelle explicitly confirm old carrier proof does not apply to you? Choose OK only if she confirmed. Cancel to leave it unmarked.")?"na":"unknown"}
+ saved.checkStatus=saved.checkStatus||{};saved.checkStatus[id]=next;saved.checks[id]=next==="done"||next==="na";if(id==="termination")saved.terminationNA=next==="na";saved.clearance=false;persist();return next}
+function cycleCarrier(name){const prev=saved.carriers[name]||"unknown",next=prev==="unknown"?"pending":prev==="pending"?"approved":"unknown";markCarrier(name,next);return next}
+const statusNames={unknown:"Not marked",pending:"Pending",done:"Done",approved:"Approved",na:"Not needed",cleared:"Cleared"};
+const statusIcons={unknown:"☐",pending:"⏳",done:"✓",approved:"✓",na:"✓",cleared:"✓"};
+function pendingAction(key){
+ const contextual=(label,to,ends=[])=>A(label,to,{context:true,ends});
+ const map={
+ academy:L("Open Eterna Academy","academy",{mini:true}),
+ termination:contextual("Check old carrier proof","termination",["states"]),
+ states:contextual("Check state licenses / funding","states",["tools"]),
+ stateproof:contextual("Upload state proof","stateproof",["stateverify"]),
+ underwriting:L("Open quote tool","underwriting",{mini:true}),
+ orientation:zoom?{label:"Join Michelle’s class",url:zoom,mini:true}:M("Get my class time / link","Hey Michelle! Can you confirm my assigned class and Zoom link?"),
+ signoff:A("Open assigned sign-off","mh-signoff"),
+ dialpadrequest:contextual("Request Dialpad","dialpadrequest",["carriereligibility"]),
+ dialpadactive:contextual("Get help with Dialpad access","dialpadhelp",["carriereligibility"]),
+ sales:L("Open Eterna Portal","portal",{mini:true}),hours:L("Open Eterna Portal","portal",{mini:true}),inbound:L("Open Eterna Portal","portal",{mini:true}),inboundrequest:L("Open Eterna Portal","portal",{mini:true}),
+ carrierlist:M("Ask Michelle which carriers are missing","Hey Michelle! Can you confirm which carrier approvals are still pending?"),
+ clearance:M("Ask for final clearance","Hey Michelle! Can you check my readiness and confirm when I am cleared to take calls?")
+ };
+ if(key.startsWith("carrier:")){const name=key.slice(8),i=CARRIERS.findIndex(x=>x[0]===name);return i>=0?contextual("Check "+name,"carrier-"+i,["carriers"]):M("Ask Michelle about this carrier","Hey Michelle! Can you help me verify my actual carrier status?")}
+ return map[key]||null;
+}
+function makeReportRow(key,label,get,advance,onChange){
+ const wrap=div("report-item"),row=document.createElement("button");row.type="button";row.className="report-row";row.dataset.key=key;
+ const t=document.createElement("span");t.className="report-label";t.textContent=label;const flag=document.createElement("span");flag.className="report-status";row.append(t,flag);
+ const next=div("report-pending-action");next.hidden=true;wrap.append(row,next);
+ function refresh(){const state=get();row.dataset.status=state;flag.textContent=(statusIcons[state]||"☐")+" "+(statusNames[state]||"Not marked");row.setAttribute("aria-label",label+": "+(statusNames[state]||"Not marked")+". Tap to change.");
+  next.replaceChildren();next.hidden=true;if(state==="pending"&&activePending===key){const a=pendingAction(key);if(a){const b=btn(a);b.className="mini-action";next.append(b);next.hidden=false}}}
+ row.addEventListener("click",()=>{const state=advance();activePending=state==="pending"?key:"";onChange(key,state);refresh()});refresh();return {wrap,row,refresh};
 }
 function renderReport(out){
- if(!reportSection){const any=Object.values(saved.checks).some(Boolean)||Object.values(saved.carriers).some(x=>x==="approved"||x==="pending");const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.className=any?"primary":"secondary-step";copyBtn.textContent="Copy my readiness checklist ✅";copyBtn.onclick=()=>copy(reportText());
- const review=document.createElement("button");review.type="button";review.className=any?"secondary-step":"primary";review.textContent="Update checkmarks →";review.onclick=()=>{reportAll=false;if(!advanceReport("onboarding",-1,false)){reportSection="onboarding";reportIndex=0;reportAll=true}show(current,false)};out.append(...(any?[copyBtn,review]:[review,copyBtn]));return}
- const entries=reportEntries(reportSection);reportIndex=Math.min(reportIndex,entries.length-1);let x=entries[reportIndex];
- const tag=document.createElement("p");tag.className="step-tag";tag.textContent=({"onboarding":"Onboarding","systems":"Calling tools","carriers":"Carriers"})[reportSection];out.append(tag);
- if(reportSection==="carriers"&&x!=="carrierlist"){const name=x,state=saved.carriers[name]||"unknown";const row=rowButton(name==="Other"?"Other (name in chat)":name,state==="approved"?"yes":state==="pending"?"pending":"unknown",()=>{markCarrier(name,state==="unknown"?"approved":state==="approved"?"pending":"unknown");show("report",false)});row.querySelector(".flag").textContent=state==="approved"?"✅ Approved":state==="pending"?"⏳ Pending":"☐ Not marked";out.append(row);const hint=document.createElement("p");hint.className="option-note";hint.textContent="Tap to change the real status.";out.append(hint)}
- else{const id=x==="carrierlist"?"carrierlist":x.id;out.append(rowButton(x==="carrierlist"?"Sent Michelle my approved carrier list":plainChecks[id]||x.text,saved.checks[id]?"yes":"pending",()=>{mark(id,!saved.checks[id]);show("report",false)}))}
- const next=document.createElement("button");next.type="button";next.className="primary";next.textContent="Next →";next.onclick=()=>{advanceReport(reportSection,reportIndex,reportAll);show("report",false)};out.append(next);
- const finish=document.createElement("button");finish.type="button";finish.className="secondary-step";finish.textContent="Done reviewing";finish.onclick=()=>{reportSection="";reportIndex=0;reportAll=false;show("report",false)};out.append(finish);
+ if(!activePending){const p=CHECK.concat(SYSTEMS).find(x=>checkState(x.id)==="pending");if(p)activePending=p.id;else{const c=APPROVALS.find(x=>saved.carriers[x]==="pending");if(c)activePending="carrier:"+c}}
+ const toolbar=div("report-toolbar"),copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.className="primary";copyBtn.textContent="Copy my readiness checklist ✅";copyBtn.onclick=()=>copy(reportText());toolbar.append(copyBtn);const notice=document.createElement("p");notice.className="option-note";notice.id="reportCopyNotice";notice.setAttribute("aria-live","polite");toolbar.append(notice);
+ if(contactWhatsApp){const send=document.createElement("a");send.className="secondary-step";send.textContent="Message Michelle on WhatsApp";send.target="_blank";send.rel="noopener noreferrer";send.href=waUrl(reportText());send.id="reportWhatsApp";toolbar.append(send)}
+ out.append(toolbar);const list=div("report-list"),rows=[];
+ const heading=t=>{const el=document.createElement("p");el.className="report-heading";el.textContent=t;list.append(el)};
+ const onChange=(key,state)=>{for(const r of rows)r.refresh();const x=$("reportWhatsApp");if(x)x.href=waUrl(reportText());$("status").textContent=""};
+ function add(k,label,get,advance){const r=makeReportRow(k,label,get,advance,onChange);rows.push(r);list.append(r.wrap)}
+ heading("Onboarding");for(const x of CHECK)add(x.id,plainChecks[x.id]||x.text,()=>checkState(x.id),()=>cycleCheck(x.id));
+ heading("Calling tools");for(const x of SYSTEMS)add(x.id,plainChecks[x.id]||x.text,()=>checkState(x.id),()=>cycleCheck(x.id));
+ heading("Carrier approvals");for(const name of APPROVALS)add("carrier:"+name,name==="Other"?"Other (name in chat)":name,()=>saved.carriers[name]||"unknown",()=>cycleCarrier(name));
+ add("carrierlist","Sent Michelle my approved carrier list",()=>checkState("carrierlist"),()=>cycleCheck("carrierlist"));
+ heading("Final clearance");add("clearance","Michelle cleared me for calls",()=>saved.clearance?"cleared":"pending",()=>{if(saved.clearance)saved.clearance=false;else if(confirm("Only mark this if Michelle explicitly confirmed you may take calls. This page cannot authorize that."))saved.clearance=true;persist();return saved.clearance?"cleared":"pending"});
+ out.append(list);const note=document.createElement("p");note.className="report-note";note.textContent="Your checkmarks are your own notes. Do not take calls until Michelle confirms final clearance.";out.append(note);
 }
 $("jump").replaceChildren();const jumpSummary=document.createElement("summary");jumpSummary.textContent="Go to a different step";$("jump").append(jumpSummary,makeStepSelect("Choose a step"));
 document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.nav)));$("homeBtn").onclick=()=>go("welcome");
-$("resetBtn").onclick=()=>{if(!confirm("Clear the checkmarks and private Zoom invite saved on this device?"))return;saved={checks:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false};persist();zoom="";try{sessionStorage.removeItem("vtr-private-zoom")}catch{}reportSection="";reportAll=false;reportIndex=0;show(current,false);$("status").textContent="Saved checkmarks and private Zoom link cleared."};
+$("resetBtn").onclick=()=>{if(!confirm("Clear the checkmarks and private contact links saved on this device?"))return;saved={checks:{},checkStatus:{},carriers:{},mocks:{},recordings:{},role:"",clearance:false,terminationNA:false};persist();zoom="";signoffZoom="";contactWhatsApp="";try{sessionStorage.removeItem("vtr-private-zoom");sessionStorage.removeItem("vtr-private-signoff-zoom");sessionStorage.removeItem("vtr-private-wa")}catch{}reportSection="";reportAll=false;reportIndex=0;activePending="";show(current,false);$("status").textContent="Saved checkmarks and private links cleared."};
 window.addEventListener("hashchange",()=>show(readHash(),true));
 show(readHash(),false);
 })();
